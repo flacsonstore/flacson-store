@@ -239,7 +239,7 @@
         .close-zoom { position: absolute; right: 30px; top: 20px; font-size: 40px; color: #FFF; cursor: pointer; }
         .zoomed-image { max-width: 95%; max-height: 90vh; margin-top: 5vh; object-fit: contain; }
 
-        /* FOOTER & SOCIAL SHOWCASE */
+        /* FOOTER & SOCIAL SHOWCASE (READ-ONLY FOR CUSTOMERS) */
         footer { background: linear-gradient(135deg, var(--violet-deep), #3B0764); color: #F5D0FE; padding: 60px 10% 20px; }
         .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; text-align: left; }
         .footer-col h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 20px; color: var(--white); }
@@ -257,11 +257,6 @@
         .social-meta-url { font-size: 11px; color: #FCE7F3; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .social-tab-btn { background: #F472B6; color: #2E1065; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
         .social-tab-btn.disabled { opacity: 0.45; pointer-events: none; }
-        .social-edit-details { margin-top: 12px; background: rgba(255,255,255,0.07); border-radius: 10px; padding: 10px; border: 1px solid rgba(245,194,215,0.25); }
-        .social-edit-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #FCE7F3; }
-        .social-edit-form { display: grid; gap: 8px; margin-top: 10px; }
-        .social-edit-form input { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--pink-border); background: var(--white); color: var(--text-dark); font-size: 12px; }
-        .social-save-btn { background: #EC4899; color: var(--white); border: none; padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
         .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 18px; font-size: 13px; opacity: 0.85; }
 
@@ -664,6 +659,45 @@
                         <i class="fa-solid fa-floppy-disk"></i> Save Store Info
                     </button>
                 </div>
+
+                <div class="admin-card">
+                    <h3>Social Media Showcase Links (Admin Only)</h3>
+                    <form id="adminSocialLinksForm" onsubmit="saveSocialLinksFromAdmin(event)">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Facebook URL</label>
+                                <input type="url" id="adminSocFbUrl" placeholder="https://facebook.com/flacsonstore">
+                            </div>
+                            <div class="form-field">
+                                <label>Instagram URL</label>
+                                <input type="url" id="adminSocIgUrl" placeholder="https://instagram.com/flacsonstore">
+                            </div>
+                            <div class="form-field">
+                                <label>Other Social 1 Name</label>
+                                <input type="text" id="adminSocOther1Label" placeholder="e.g. YouTube">
+                            </div>
+                            <div class="form-field">
+                                <label>Other Social 1 URL</label>
+                                <input type="url" id="adminSocOther1Url" placeholder="https://youtube.com/@flacsonstore">
+                            </div>
+                            <div class="form-field">
+                                <label>Other Social 2 Name</label>
+                                <input type="text" id="adminSocOther2Label" placeholder="e.g. Pinterest">
+                            </div>
+                            <div class="form-field">
+                                <label>Other Social 2 URL</label>
+                                <input type="url" id="adminSocOther2Url" placeholder="https://pinterest.com/flacsonstore">
+                            </div>
+                        </div>
+                        <div class="form-field" style="margin-bottom: 15px;">
+                            <label>Optional Icon / Image URL for Other Social Boxes</label>
+                            <input type="url" id="adminSocOtherImg" placeholder="https://.../icon.png">
+                        </div>
+                        <button type="submit" class="admin-submit-btn">
+                            <i class="fa-solid fa-share-nodes"></i> Save Social Links
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -832,20 +866,6 @@
                     <p><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> <span id="footerAddressDisplay">Shibpur, Howrah, West Bengal</span></p>
 
                     <div class="social-showcase-list" id="socialShowcaseList"></div>
-
-                    <details class="social-edit-details">
-                        <summary><i class="fa-solid fa-pen-to-square"></i> Edit Social Links & Icons</summary>
-                        <form class="social-edit-form" id="socialLinksForm" onsubmit="saveSocialLinks(event)">
-                            <input type="url" id="socFbUrl" placeholder="Facebook URL (https://facebook.com/...)">
-                            <input type="url" id="socIgUrl" placeholder="Instagram URL (https://instagram.com/...)">
-                            <input type="text" id="socOther1Label" placeholder="Other Social 1 Name (e.g. YouTube)">
-                            <input type="url" id="socOther1Url" placeholder="Other Social 1 URL">
-                            <input type="text" id="socOther2Label" placeholder="Other Social 2 Name (e.g. Pinterest)">
-                            <input type="url" id="socOther2Url" placeholder="Other Social 2 URL">
-                            <input type="url" id="socOtherImg" placeholder="Optional Icon/Image URL for Other Social boxes">
-                            <button type="submit" class="social-save-btn">Save Social Links</button>
-                        </form>
-                    </details>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -1209,7 +1229,7 @@
             }, 350);
         }
 
-        // SOCIAL MEDIA SHOWCASE (CONTACT US)
+        // SOCIAL MEDIA SHOWCASE (ADMIN-CONTROLLED)
         function getSocialLinks() {
             try {
                 return { ...DEFAULT_SOCIAL_LINKS, ...(JSON.parse(localStorage.getItem(SOCIAL_KEY)) || {}) };
@@ -1218,16 +1238,32 @@
             }
         }
 
-        function saveSocialLinks(e) {
+        function populateAdminSocialForm() {
+            const links = getSocialLinks();
+            if (!document.getElementById('adminSocFbUrl')) return;
+            document.getElementById('adminSocFbUrl').value = links.fbUrl || '';
+            document.getElementById('adminSocIgUrl').value = links.igUrl || '';
+            document.getElementById('adminSocOther1Label').value = links.other1Label || '';
+            document.getElementById('adminSocOther1Url').value = links.other1Url || '';
+            document.getElementById('adminSocOther2Label').value = links.other2Label || '';
+            document.getElementById('adminSocOther2Url').value = links.other2Url || '';
+            document.getElementById('adminSocOtherImg').value = links.otherImg || '';
+        }
+
+        function saveSocialLinksFromAdmin(e) {
             e.preventDefault();
+            if (currentUserPhone !== ADMIN_PHONE) {
+                alert("Sirf authorized admin social links update kar sakta hai.");
+                return;
+            }
             const next = {
-                fbUrl: document.getElementById('socFbUrl').value.trim(),
-                igUrl: document.getElementById('socIgUrl').value.trim(),
-                other1Label: document.getElementById('socOther1Label').value.trim() || "Other Social",
-                other1Url: document.getElementById('socOther1Url').value.trim(),
-                other2Label: document.getElementById('socOther2Label').value.trim() || "Other Social Media",
-                other2Url: document.getElementById('socOther2Url').value.trim(),
-                otherImg: document.getElementById('socOtherImg').value.trim()
+                fbUrl: document.getElementById('adminSocFbUrl').value.trim(),
+                igUrl: document.getElementById('adminSocIgUrl').value.trim(),
+                other1Label: document.getElementById('adminSocOther1Label').value.trim() || "Other Social",
+                other1Url: document.getElementById('adminSocOther1Url').value.trim(),
+                other2Label: document.getElementById('adminSocOther2Label').value.trim() || "Other Social Media",
+                other2Url: document.getElementById('adminSocOther2Url').value.trim(),
+                otherImg: document.getElementById('adminSocOtherImg').value.trim()
             };
             localStorage.setItem(SOCIAL_KEY, JSON.stringify(next));
             renderSocialShowcase();
@@ -1257,22 +1293,12 @@
                         <div class="social-icon-box">${r.iconHtml}</div>
                         <div class="social-meta-box">
                             <div class="social-meta-title">${escapeHtml(r.title)}</div>
-                            <div class="social-meta-url">${safe ? escapeHtml(r.url) : "Add link below"}</div>
+                            <div class="social-meta-url">${safe ? escapeHtml(r.url) : "Coming soon"}</div>
                         </div>
                         <a class="social-tab-btn ${safe ? '' : 'disabled'}" href="${safe ? escapeHtml(r.url) : 'javascript:void(0)'}" target="_blank" rel="noopener noreferrer">Tab</a>
                     </div>
                 `;
             }).join('');
-
-            if (document.getElementById('socFbUrl')) {
-                document.getElementById('socFbUrl').value = links.fbUrl || '';
-                document.getElementById('socIgUrl').value = links.igUrl || '';
-                document.getElementById('socOther1Label').value = links.other1Label || '';
-                document.getElementById('socOther1Url').value = links.other1Url || '';
-                document.getElementById('socOther2Label').value = links.other2Label || '';
-                document.getElementById('socOther2Url').value = links.other2Url || '';
-                document.getElementById('socOtherImg').value = links.otherImg || '';
-            }
         }
 
         // SESSION PERSISTENCE & AUTH
@@ -1831,6 +1857,7 @@
             renderAdminHeroTab();
             renderAdminAdsTab();
             renderAdminStoreInfoTab();
+            populateAdminSocialForm();
         }
 
         function renderAdminStoreInfoTab() {
