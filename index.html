@@ -172,7 +172,18 @@
 
         /* CUSTOMER REVIEWS */
         .testimonials { padding: 80px 10%; text-align: center; background-color: var(--white); border-top: 1px solid var(--pink-soft); }
-        .testimonials h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 50px; color: var(--violet-deep); }
+        .testimonials h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 12px; color: var(--violet-deep); }
+        .reviews-summary-badge { display: inline-block; background: var(--light-pink); border: 1px solid var(--pink-border); color: var(--violet-deep); padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 30px; }
+        .review-form-card { max-width: 720px; margin: 0 auto 40px; background: var(--light-pink); border: 1px solid var(--pink-border); border-radius: 14px; padding: 24px; text-align: left; }
+        .review-form-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--violet-deep); margin-bottom: 12px; }
+        .star-picker { display: flex; gap: 6px; margin-bottom: 14px; }
+        .star-picker button { background: none; border: none; font-size: 28px; color: #D8B4FE; cursor: pointer; line-height: 1; transition: transform 0.15s; }
+        .star-picker button.active { color: #f59e0b; }
+        .star-picker button:hover { transform: scale(1.12); }
+        .review-form-grid { display: grid; gap: 12px; }
+        .review-form-grid input, .review-form-grid textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--pink-border); border-radius: 8px; background: var(--white); color: var(--text-dark); font-size: 14px; outline: none; }
+        .review-form-grid input:focus, .review-form-grid textarea:focus { border-color: var(--violet-main); }
+        .review-submit-btn { background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); border: none; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; justify-self: start; }
         .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .review-card { background-color: var(--light-pink); padding: 30px; border-radius: 12px; border: 1px solid var(--pink-border); text-align: left; }
         .review-card .stars { color: #f59e0b; margin-bottom: 15px; }
@@ -228,7 +239,7 @@
         .close-zoom { position: absolute; right: 30px; top: 20px; font-size: 40px; color: #FFF; cursor: pointer; }
         .zoomed-image { max-width: 95%; max-height: 90vh; margin-top: 5vh; object-fit: contain; }
 
-        /* FOOTER */
+        /* FOOTER & SOCIAL SHOWCASE */
         footer { background: linear-gradient(135deg, var(--violet-deep), #3B0764); color: #F5D0FE; padding: 60px 10% 20px; }
         .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; text-align: left; }
         .footer-col h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 20px; color: var(--white); }
@@ -236,6 +247,22 @@
         .policy-box { border-left: 3px solid #F472B6; padding-left: 15px; margin-top: 15px; }
         .policy-box strong { color: var(--white); display: block; margin-bottom: 6px; }
         .policy-text-display { white-space: pre-line; font-size: 14px; line-height: 1.6; color: #FCE7F3; }
+
+        .social-showcase-list { display: grid; gap: 10px; margin-top: 14px; }
+        .social-showcase-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; background: rgba(255,255,255,0.09); border: 1px solid rgba(245,194,215,0.35); border-radius: 10px; padding: 8px 10px; }
+        .social-icon-box { width: 44px; height: 44px; border-radius: 8px; background: var(--white); color: var(--violet-deep); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; overflow: hidden; }
+        .social-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+        .social-meta-box { min-width: 0; }
+        .social-meta-title { font-size: 13px; font-weight: 600; color: var(--white); }
+        .social-meta-url { font-size: 11px; color: #FCE7F3; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .social-tab-btn { background: #F472B6; color: #2E1065; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .social-tab-btn.disabled { opacity: 0.45; pointer-events: none; }
+        .social-edit-details { margin-top: 12px; background: rgba(255,255,255,0.07); border-radius: 10px; padding: 10px; border: 1px solid rgba(245,194,215,0.25); }
+        .social-edit-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #FCE7F3; }
+        .social-edit-form { display: grid; gap: 8px; margin-top: 10px; }
+        .social-edit-form input { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--pink-border); background: var(--white); color: var(--text-dark); font-size: 12px; }
+        .social-save-btn { background: #EC4899; color: var(--white); border: none; padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
         .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 18px; font-size: 13px; opacity: 0.85; }
 
         /* FLOATING WHATSAPP */
@@ -731,9 +758,27 @@
             <div class="product-grid" id="dynamic-product-grid"></div>
         </section>
 
-        <section class="testimonials">
+        <section class="testimonials" id="customer-reviews-section">
             <h2>Customer Reviews</h2>
-            <div class="review-grid">
+            <div class="reviews-summary-badge" id="avgRatingBadge">4.7 ★ (3 Reviews)</div>
+
+            <div class="review-form-card" id="reviewFormCard">
+                <h3>Write a Rating & Review</h3>
+                <div class="star-picker" id="starPicker" aria-label="Select rating">
+                    <button type="button" data-rating="1">★</button>
+                    <button type="button" data-rating="2">★</button>
+                    <button type="button" data-rating="3">★</button>
+                    <button type="button" data-rating="4">★</button>
+                    <button type="button" data-rating="5">★</button>
+                </div>
+                <form class="review-form-grid" id="customerReviewForm" onsubmit="submitCustomerReview(event)">
+                    <input type="text" id="reviewAuthorInput" placeholder="Your Name (e.g. Riya Das)" required>
+                    <textarea id="reviewTextInput" rows="3" placeholder="Share your experience with jewellery or raw materials..." required></textarea>
+                    <button type="submit" class="review-submit-btn">Submit Review</button>
+                </form>
+            </div>
+
+            <div class="review-grid" id="dynamicReviewsGrid">
                 <div class="review-card">
                     <div class="stars">⭐⭐⭐⭐⭐</div>
                     <p>"Amazing quality for wholesale. The oxidized necklaces are exactly as shown. Highly recommended for resellers!"</p>
@@ -785,6 +830,22 @@
                     <p><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> <span id="footerPhoneDisplay">+91 9875672872</span></p>
                     <p><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> <span id="footerEmailDisplay">contact@flacson.com</span></p>
                     <p><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> <span id="footerAddressDisplay">Shibpur, Howrah, West Bengal</span></p>
+
+                    <div class="social-showcase-list" id="socialShowcaseList"></div>
+
+                    <details class="social-edit-details">
+                        <summary><i class="fa-solid fa-pen-to-square"></i> Edit Social Links & Icons</summary>
+                        <form class="social-edit-form" id="socialLinksForm" onsubmit="saveSocialLinks(event)">
+                            <input type="url" id="socFbUrl" placeholder="Facebook URL (https://facebook.com/...)">
+                            <input type="url" id="socIgUrl" placeholder="Instagram URL (https://instagram.com/...)">
+                            <input type="text" id="socOther1Label" placeholder="Other Social 1 Name (e.g. YouTube)">
+                            <input type="url" id="socOther1Url" placeholder="Other Social 1 URL">
+                            <input type="text" id="socOther2Label" placeholder="Other Social 2 Name (e.g. Pinterest)">
+                            <input type="url" id="socOther2Url" placeholder="Other Social 2 URL">
+                            <input type="url" id="socOtherImg" placeholder="Optional Icon/Image URL for Other Social boxes">
+                            <button type="submit" class="social-save-btn">Save Social Links</button>
+                        </form>
+                    </details>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -828,7 +889,7 @@
                         </button>
                     </div>
                     <div style="text-align: center; margin-top: 20px;">
-                        <span class="write-review-link" onclick="alert('Review submission will open after purchase verification.')">Write a Product Review</span>
+                        <span class="write-review-link" onclick="openReviewBoxFromModal()">Write a Product Review</span>
                     </div>
                 </div>
             </div>
@@ -877,11 +938,14 @@
     <script>
         const ADMIN_PHONE = "9875672872";
         const SESSION_KEY = "flacsonSession";
+        const REVIEWS_KEY = "flacsonCustomerReviews_v1";
+        const SOCIAL_KEY = "flacsonSocialLinks_v1";
         let isAdminLoggedIn = false;
         let currentUserPhone = "";
         let currentUserEmail = "";
         let authMode = "login";
         let heroSliderTimer = null;
+        let selectedReviewRating = 5;
 
         const DEFAULT_CATEGORIES = [
             "Finger Ring", "Customise Jewellery", "Bracelet", "Necklaces",
@@ -959,6 +1023,22 @@
             policy: "Returns accepted ONLY for damaged or wrong products received.\nNo returns based on personal preference or dislike.\nStrictly No Return on Wholesale Orders."
         };
 
+        const DEFAULT_REVIEWS = [
+            { rating: 5, text: "Amazing quality for wholesale. The oxidized necklaces are exactly as shown. Highly recommended for resellers!", author: "Priya Sharma" },
+            { rating: 5, text: "Best place to buy raw materials. The brass wire quality is perfect for my handmade jewellery business.", author: "Anjali Crafts" },
+            { rating: 4, text: "Very transparent return policy and excellent customer support on WhatsApp. Will buy again.", author: "Neha Gupta" }
+        ];
+
+        const DEFAULT_SOCIAL_LINKS = {
+            fbUrl: "",
+            igUrl: "",
+            other1Label: "Other Social",
+            other1Url: "",
+            other2Label: "Other Social Media",
+            other2Url: "",
+            otherImg: ""
+        };
+
         let productsDatabase = [];
         let categoriesList = [];
         let homeVideosList = [];
@@ -978,6 +1058,16 @@
         function getActiveWhatsAppNumber() {
             const clean = (storeInfo.phone || "9875672872").replace(/\D/g, '');
             return clean.length === 10 ? "91" + clean : clean;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function isSafeHttpUrl(url) {
+            return /^https?:\/\//i.test(String(url || '').trim());
         }
 
         // INDEXEDDB
@@ -1034,9 +1124,155 @@
             announcementText = (await dbGet('announcement')) || DEFAULT_ANNOUNCEMENT;
 
             currentDisplayData = [...productsDatabase];
+            initStarPicker();
+            renderCustomerReviews();
+            renderSocialShowcase();
             renderAllStoreElements();
             updateCartUI();
             restoreSession();
+        }
+
+        // CUSTOMER REVIEWS & RATING
+        function getCustomerReviews() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY));
+                return Array.isArray(saved) && saved.length ? saved : [...DEFAULT_REVIEWS];
+            } catch {
+                return [...DEFAULT_REVIEWS];
+            }
+        }
+
+        function initStarPicker() {
+            const picker = document.getElementById('starPicker');
+            if (!picker) return;
+            const paint = () => {
+                picker.querySelectorAll('button').forEach(btn => {
+                    btn.classList.toggle('active', Number(btn.dataset.rating) <= selectedReviewRating);
+                });
+            };
+            picker.onclick = (e) => {
+                const btn = e.target.closest('button[data-rating]');
+                if (!btn) return;
+                selectedReviewRating = Number(btn.dataset.rating);
+                paint();
+            };
+            paint();
+        }
+
+        function submitCustomerReview(e) {
+            e.preventDefault();
+            const author = document.getElementById('reviewAuthorInput').value.trim();
+            const text = document.getElementById('reviewTextInput').value.trim();
+            if (!author || !text) return;
+
+            const reviews = getCustomerReviews();
+            reviews.unshift({ rating: selectedReviewRating, text, author });
+            localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+
+            document.getElementById('customerReviewForm').reset();
+            selectedReviewRating = 5;
+            initStarPicker();
+            renderCustomerReviews();
+            alert("Thank you! Aapka rating aur review save ho gaya hai.");
+        }
+
+        function renderCustomerReviews() {
+            const grid = document.getElementById('dynamicReviewsGrid');
+            const badge = document.getElementById('avgRatingBadge');
+            if (!grid) return;
+
+            const reviews = getCustomerReviews();
+            if (badge && reviews.length) {
+                const avg = (reviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / reviews.length).toFixed(1);
+                badge.innerText = `${avg} ★ (${reviews.length} Reviews)`;
+            }
+
+            grid.innerHTML = reviews.map(r => {
+                const stars = '⭐'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+                return `
+                    <div class="review-card">
+                        <div class="stars">${stars}</div>
+                        <p>"${escapeHtml(r.text)}"</p>
+                        <div class="review-author">- ${escapeHtml(r.author)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openReviewBoxFromModal() {
+            closeModal('productModal');
+            const section = document.getElementById('customer-reviews-section');
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                const inp = document.getElementById('reviewAuthorInput');
+                if (inp) inp.focus();
+            }, 350);
+        }
+
+        // SOCIAL MEDIA SHOWCASE (CONTACT US)
+        function getSocialLinks() {
+            try {
+                return { ...DEFAULT_SOCIAL_LINKS, ...(JSON.parse(localStorage.getItem(SOCIAL_KEY)) || {}) };
+            } catch {
+                return { ...DEFAULT_SOCIAL_LINKS };
+            }
+        }
+
+        function saveSocialLinks(e) {
+            e.preventDefault();
+            const next = {
+                fbUrl: document.getElementById('socFbUrl').value.trim(),
+                igUrl: document.getElementById('socIgUrl').value.trim(),
+                other1Label: document.getElementById('socOther1Label').value.trim() || "Other Social",
+                other1Url: document.getElementById('socOther1Url').value.trim(),
+                other2Label: document.getElementById('socOther2Label').value.trim() || "Other Social Media",
+                other2Url: document.getElementById('socOther2Url').value.trim(),
+                otherImg: document.getElementById('socOtherImg').value.trim()
+            };
+            localStorage.setItem(SOCIAL_KEY, JSON.stringify(next));
+            renderSocialShowcase();
+            alert("Social media links updated!");
+        }
+
+        function renderSocialShowcase() {
+            const list = document.getElementById('socialShowcaseList');
+            if (!list) return;
+            const links = getSocialLinks();
+
+            const otherThumb = isSafeHttpUrl(links.otherImg)
+                ? `<img src="${escapeHtml(links.otherImg)}" alt="Social icon">`
+                : `<i class="fa-solid fa-share-nodes"></i>`;
+
+            const rows = [
+                { title: "Facebook", url: links.fbUrl, iconHtml: `<i class="fa-brands fa-facebook-f" style="color:#1877F2;"></i>` },
+                { title: "Instagram", url: links.igUrl, iconHtml: `<i class="fa-brands fa-instagram" style="color:#E1306C;"></i>` },
+                { title: links.other1Label || "Other Social", url: links.other1Url, iconHtml: otherThumb },
+                { title: links.other2Label || "Other Social Media", url: links.other2Url, iconHtml: otherThumb }
+            ];
+
+            list.innerHTML = rows.map(r => {
+                const safe = isSafeHttpUrl(r.url);
+                return `
+                    <div class="social-showcase-row">
+                        <div class="social-icon-box">${r.iconHtml}</div>
+                        <div class="social-meta-box">
+                            <div class="social-meta-title">${escapeHtml(r.title)}</div>
+                            <div class="social-meta-url">${safe ? escapeHtml(r.url) : "Add link below"}</div>
+                        </div>
+                        <a class="social-tab-btn ${safe ? '' : 'disabled'}" href="${safe ? escapeHtml(r.url) : 'javascript:void(0)'}" target="_blank" rel="noopener noreferrer">Tab</a>
+                    </div>
+                `;
+            }).join('');
+
+            if (document.getElementById('socFbUrl')) {
+                document.getElementById('socFbUrl').value = links.fbUrl || '';
+                document.getElementById('socIgUrl').value = links.igUrl || '';
+                document.getElementById('socOther1Label').value = links.other1Label || '';
+                document.getElementById('socOther1Url').value = links.other1Url || '';
+                document.getElementById('socOther2Label').value = links.other2Label || '';
+                document.getElementById('socOther2Url').value = links.other2Url || '';
+                document.getElementById('socOtherImg').value = links.otherImg || '';
+            }
         }
 
         // SESSION PERSISTENCE & AUTH
@@ -1210,6 +1446,7 @@
             document.getElementById('floatingWaBtn').href = `https://wa.me/${getActiveWhatsAppNumber()}?text=${encodeURIComponent("Hello Flacson Store! I have an enquiry.")}`;
 
             renderHomeVideos();
+            renderSocialShowcase();
 
             const adWrap = document.getElementById('adSectionWrapper');
             if (adConfig.enabled) {
