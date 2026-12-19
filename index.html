@@ -1,1 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flacson Store - Premium Imitation Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* GLOBAL SETTINGS - WHITE, LIGHT PINK & VIOLET THEME */
+        :root {
+            --white: #FFFFFF;
+            --light-pink: #FFF0F6;
+            --pink-soft: #FCE4EC;
+            --pink-border: #F5C2D7;
+            --violet-deep: #4C1D95;
+            --violet-main: #6D28D9;
+            --violet-soft: #8B5CF6;
+            --violet-muted: #7E6B9B;
+            --text-dark: #2E1065;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--white); color: var(--text-dark); overflow-x: hidden; }
+
+        /* TOP ANNOUNCEMENT BAR */
+        .announcement-bar { background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); padding: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0.8px; }
+
+        /* SPLASH & LOGIN (PASSWORD + GOOGLE) */
+        #intro-page { min-height: 100vh; width: 100vw; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 20px; transition: opacity 0.4s ease; position: fixed; top: 0; left: 0; background: linear-gradient(160deg, var(--white) 0%, var(--light-pink) 60%, #EDE9FE 100%); z-index: 9999; overflow-y: auto; }
+        .intro-container { text-align: center; width: 100%; max-width: 400px; position: relative; padding: 15px 0; }
+        .brand-name { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; letter-spacing: 2px; color: var(--violet-deep); transition: transform 0.8s ease-in-out; }
+        .login-section { width: 100%; margin-top: 25px; opacity: 0; visibility: hidden; transform: translateY(30px); transition: all 0.8s ease-in-out; }
+        .show-login .brand-name { transform: translateY(-10px); }
+        .show-login .login-section { opacity: 1; visibility: visible; transform: translateY(0); }
+        
+        .auth-tabs { display: flex; background-color: var(--white); border: 1px solid var(--pink-border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+        .auth-tab { flex: 1; padding: 11px; border: none; background: transparent; color: var(--violet-muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .auth-tab.active { background-color: var(--violet-main); color: var(--white); }
+
+        .input-group { margin-bottom: 14px; text-align: left; }
+        .input-group label { font-size: 13px; font-weight: 500; margin-bottom: 6px; display: block; color: var(--violet-deep); }
+        .phone-wrapper { display: flex; align-items: center; border: 1px solid var(--pink-border); border-radius: 8px; background-color: var(--white); overflow: hidden; transition: 0.3s; }
+        .phone-wrapper:focus-within { border-color: var(--violet-main); box-shadow: 0 0 6px rgba(109,40,217,0.2); }
+        .country-code { padding: 13px 14px; font-size: 15px; color: var(--violet-deep); border-right: 1px solid var(--pink-border); background-color: var(--light-pink); font-weight: 600; }
+        .mobile-input { width: 100%; padding: 13px 14px; font-size: 15px; border: none; background-color: transparent; color: var(--text-dark); outline: none; }
+        
+        .continue-btn { width: 100%; background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); border: none; padding: 14px; font-size: 15px; border-radius: 8px; cursor: pointer; margin-bottom: 14px; font-weight: 600; transition: 0.2s; }
+        .continue-btn:active { transform: scale(0.98); }
+
+        .google-btn { width: 100%; background-color: var(--white); color: var(--violet-deep); border: 1px solid var(--pink-border); padding: 12px; font-size: 15px; border-radius: 8px; cursor: pointer; margin-bottom: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; }
+        .google-btn:hover { background-color: var(--light-pink); border-color: var(--violet-main); }
+        .google-btn i { color: #DB4437; font-size: 17px; }
+
+        .divider { display: flex; align-items: center; color: var(--violet-muted); font-size: 13px; margin-bottom: 16px; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--pink-border); }
+        .divider:not(:empty)::before { margin-right: .4em; }
+        .divider:not(:empty)::after { margin-left: .4em; }
+        .app-options { display: flex; gap: 15px; }
+        .app-btn { flex: 1; padding: 11px; border: 1px solid var(--violet-main); border-radius: 8px; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; background-color: var(--white); color: var(--violet-main); transition: 0.3s; }
+        .app-btn:hover { background-color: var(--violet-main); color: var(--white); }
+
+        /* HEADER & DROPDOWN */
+        #main-store { display: none; opacity: 0; transition: opacity 0.5s ease-in; }
+        header { background-color: var(--white); text-align: center; padding: 22px 15px 18px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(109,40,217,0.08); border-bottom: 1px solid var(--pink-soft); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; letter-spacing: 2px; margin-bottom: 15px; color: var(--violet-deep); }
+        nav ul { list-style: none; display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+        nav ul li a { text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--violet-main); }
+        
+        .dropdown { position: relative; display: inline-block; cursor: pointer; }
+        .dropdown-content { display: none; position: absolute; background-color: var(--white); min-width: 240px; max-height: 360px; overflow-y: auto; box-shadow: 0px 8px 24px rgba(76,29,149,0.15); z-index: 101; border-radius: 8px; top: 100%; left: 50%; transform: translateX(-50%); padding: 10px 0; margin-top: 10px; border: 1px solid var(--pink-border); }
+        .dropdown-content a { padding: 12px 20px; display: block; text-align: left; font-size: 15px; border-bottom: 1px solid var(--light-pink); transition: 0.2s; color: var(--text-dark); }
+        .dropdown-content a:hover { background-color: var(--light-pink); color: var(--violet-main); }
+        .dropdown.active .dropdown-content { display: block; }
+        
+        /* HEADER ACTION PILLS */
+        .cart-nav-icon { background-color: var(--violet-main); color: var(--white) !important; padding: 9px 14px; border-radius: 30px; display: flex; align-items: center; gap: 7px; font-size: 14px !important; }
+        #cart-count { background-color: #EC4899; color: white; border-radius: 50%; padding: 2px 7px; font-size: 13px; font-weight: bold; }
+        .orders-nav-icon { background-color: var(--light-pink); color: var(--violet-deep) !important; border: 1px solid var(--violet-main); padding: 8px 14px; border-radius: 30px; display: flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 600 !important; }
+        .logout-nav-icon { background-color: #FCE7F3; color: #BE185D !important; border: 1px solid #F472B6; padding: 8px 14px; border-radius: 30px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 600 !important; }
+        .admin-switch-btn { background-color: #DB2777; color: #FFF !important; padding: 9px 14px; border-radius: 30px; display: none; align-items: center; gap: 6px; font-size: 14px !important; }
+
+        /* HERO SLIDER */
+        .hero { position: relative; display: flex; justify-content: center; align-items: center; padding: 80px 10%; min-height: 70vh; overflow: hidden; background-color: var(--light-pink); }
+        .hero-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-slider img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out; }
+        .hero-slider img.active { opacity: 1; animation: zoomBg 10s infinite alternate; }
+        @keyframes zoomBg { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+        
+        .hero-text { position: relative; z-index: 2; width: 100%; max-width: 700px; min-height: 350px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+        .hero-text h1 { font-family: 'Playfair Display', serif; font-size: 34px; line-height: 1.4; color: var(--violet-deep); align-self: flex-start; max-width: 80%; text-shadow: 0px 0px 20px rgba(255,255,255,0.95), 0px 0px 10px rgba(255,255,255,0.9); margin-bottom: 40px; }
+        .shop-btn { background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); border: none; padding: 16px 45px; font-size: 16px; cursor: pointer; border-radius: 30px; font-weight: 600; letter-spacing: 1px; box-shadow: 0 8px 20px rgba(109,40,217,0.3); transition: 0.3s; }
+        .shop-btn:hover { background: var(--violet-soft); transform: translateY(-2px); }
+
+        /* LATEST PRODUCT VIDEOS SHOWCASE */
+        .videos-section { padding: 60px 8%; text-align: center; background-color: var(--white); border-bottom: 1px solid var(--pink-soft); }
+        .videos-section h2 { font-family: 'Playfair Display', serif; font-size: 38px; margin-bottom: 10px; color: var(--violet-deep); }
+        .videos-subtitle { font-size: 14px; color: var(--violet-muted); margin-bottom: 35px; }
+        .videos-grid { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; justify-content: flex-start; scroll-snap-type: x mandatory; }
+        .video-showcase-card { flex: 0 0 240px; background-color: var(--light-pink); border: 1px solid var(--pink-border); border-radius: 12px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 4px 12px rgba(109,40,217,0.08); text-align: left; }
+        .video-box-wrap { height: 340px; background-color: #1F1235; position: relative; display: flex; align-items: center; justify-content: center; }
+        .video-box-wrap video { width: 100%; height: 100%; object-fit: cover; }
+        .video-placeholder { color: var(--pink-soft); text-align: center; padding: 20px; font-size: 13px; }
+        .video-placeholder i { font-size: 38px; margin-bottom: 10px; display: block; opacity: 0.85; color: #F472B6; }
+        .video-card-footer { padding: 12px 14px; background-color: var(--light-pink); }
+        .video-card-footer h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--violet-deep); margin-bottom: 4px; }
+        .video-card-footer span { font-size: 12px; color: var(--violet-muted); }
+
+        /* ABOUT SECTION */
+        .about-section { padding: 60px 10%; text-align: center; background-color: var(--light-pink); }
+        .about-section h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 20px; color: var(--violet-deep); }
+        .about-content { font-size: 16px; line-height: 1.8; max-width: 800px; margin: 0 auto; color: var(--text-dark); white-space: pre-line; }
+
+        /* ADVERTISEMENT BANNER SECTION */
+        .ad-banner-container { max-width: 1000px; margin: 40px auto 0 auto; padding: 0 20px; text-align: center; }
+        .ad-label { font-size: 11px; color: var(--violet-muted); text-transform: uppercase; margin-bottom: 8px; display: block; letter-spacing: 1px; }
+        .ad-banner { width: 100%; max-height: 140px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 12px rgba(109,40,217,0.08); border: 1px solid var(--pink-border); cursor: pointer; transition: transform 0.3s; }
+        .ad-banner:hover { transform: scale(1.01); }
+
+        /* SHOP SECTION */
+        .shop-section { padding: 60px 10% 80px; text-align: center; background-color: var(--white); }
+        .shop-section h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 20px; color: var(--violet-deep); }
+        
+        .search-container { max-width: 500px; margin: 0 auto 40px auto; position: relative; }
+        .search-container input { width: 100%; padding: 15px 45px 15px 20px; border: 1px solid var(--pink-border); border-radius: 30px; background-color: var(--light-pink); font-size: 16px; color: var(--text-dark); outline: none; }
+        .search-container input:focus { border-color: var(--violet-main); background-color: var(--white); }
+        .search-container i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--violet-main); font-size: 18px; }
+
+        .filter-sort-wrapper { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 50px; }
+        .shop-categories { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .category-pill { padding: 10px 22px; border: 1px solid var(--violet-main); border-radius: 30px; font-size: 14px; cursor: pointer; background-color: var(--white); color: var(--violet-main); transition: 0.3s; font-weight: 500; }
+        .category-pill.active, .category-pill:hover { background-color: var(--violet-main); color: var(--white); }
+        
+        #sortSelect { padding: 10px 15px; border-radius: 30px; border: 1px solid var(--violet-main); background-color: var(--light-pink); color: var(--violet-deep); font-size: 14px; font-weight: 500; cursor: pointer; outline: none; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 35px; }
+        .product-card { background-color: var(--light-pink); border: 1px solid var(--pink-border); border-radius: 12px; padding: 20px; text-align: center; transition: 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 26px rgba(109,40,217,0.14); }
+        
+        .product-badge { position: absolute; top: 15px; left: -5px; background: linear-gradient(90deg, #DB2777, var(--violet-main)); color: #fff; padding: 5px 14px; font-size: 12px; font-weight: 600; border-radius: 0 6px 6px 0; z-index: 2; box-shadow: 2px 2px 6px rgba(76,29,149,0.2); }
+        .video-tag { position: absolute; top: 15px; right: 15px; background-color: rgba(76,29,149,0.88); color: var(--white); padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 20px; z-index: 2; display: flex; align-items: center; gap: 4px; }
+
+        .product-image { height: 260px; background-color: var(--white); margin-bottom: 20px; border-radius: 8px; overflow: hidden; cursor: pointer; position: relative; }
+        .product-image img, .product-image video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .product-image:hover img { transform: scale(1.05); }
+        .product-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; font-weight: 600; color: var(--violet-deep); cursor: pointer; }
+        .product-price { font-size: 19px; color: var(--text-dark); margin-bottom: 12px; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .mrp-strike { text-decoration: line-through; color: var(--violet-muted); font-size: 15px; font-weight: 400; }
+        .discount-pill { background-color: #EC4899; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+        .rating-stars { color: #f59e0b; font-size: 14px; margin-bottom: 10px; }
+        
+        .card-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .cart-add-btn { background-color: var(--white); border: 2px solid var(--violet-main); color: var(--violet-main); padding: 10px; border-radius: 6px; cursor: pointer; font-size: 18px; transition: 0.3s; width: 50px; display: flex; justify-content: center; align-items: center; }
+        .cart-add-btn:hover { background-color: var(--violet-main); color: var(--white); }
+        .wa-btn { background-color: #25D366; color: #FFF; border: none; padding: 12px; width: 100%; cursor: pointer; border-radius: 6px; font-weight: 600; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; }
+        .wa-btn:hover { background-color: #1EBE5D; box-shadow: 0 5px 15px rgba(37,211,102,0.3); }
+
+        /* FAQ SECTION */
+        .faq-section { padding: 60px 10%; background-color: var(--light-pink); text-align: center; }
+        .faq-section h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 40px; color: var(--violet-deep); }
+        .faq-container { max-width: 800px; margin: 0 auto; text-align: left; }
+        .faq-item { background-color: var(--white); border: 1px solid var(--pink-border); border-radius: 10px; margin-bottom: 15px; padding: 15px 20px; cursor: pointer; }
+        .faq-item summary { font-size: 17px; font-weight: 600; color: var(--violet-deep); outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '+'; font-size: 24px; color: var(--violet-main); transition: 0.3s; }
+        .faq-item[open] summary::after { content: '-'; }
+        .faq-item p { margin-top: 15px; font-size: 15px; line-height: 1.6; color: var(--text-dark); border-top: 1px solid var(--light-pink); padding-top: 15px; }
+
+        /* CUSTOMER REVIEWS */
+        .testimonials { padding: 80px 10%; text-align: center; background-color: var(--white); border-top: 1px solid var(--pink-soft); }
+        .testimonials h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 50px; color: var(--violet-deep); }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { background-color: var(--light-pink); padding: 30px; border-radius: 12px; border: 1px solid var(--pink-border); text-align: left; }
+        .review-card .stars { color: #f59e0b; margin-bottom: 15px; }
+        .review-card p { font-size: 15px; line-height: 1.6; margin-bottom: 20px; font-style: italic; color: var(--text-dark); }
+        .review-author { font-weight: 600; color: var(--violet-deep); }
+
+        /* MODALS */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(46,16,101,0.55); backdrop-filter: blur(5px); }
+        .modal-content { background-color: var(--white); margin: 4% auto; padding: 30px; border-radius: 14px; width: 92%; max-width: 900px; position: relative; animation: slideIn 0.3s ease-out; max-height: 92vh; overflow-y: auto; border: 1px solid var(--pink-border); }
+        @keyframes slideIn { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-modal { position: absolute; right: 20px; top: 15px; font-size: 30px; font-weight: bold; color: var(--violet-deep); cursor: pointer; z-index: 5; }
+        
+        .modal-body { display: flex; gap: 35px; flex-wrap: wrap; }
+        .modal-images { flex: 1; min-width: 280px; }
+        .main-img-box { height: 380px; background: #1F1235; border-radius: 10px; overflow: hidden; margin-bottom: 15px; position: relative; display: flex; align-items: center; justify-content: center; }
+        .main-img-box img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+        .main-img-box video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+        .thumbnail-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; }
+        .thumb-wrap { position: relative; width: 70px; height: 70px; flex-shrink: 0; border-radius: 6px; overflow: hidden; cursor: pointer; border: 2px solid transparent; background: var(--light-pink); display: flex; align-items: center; justify-content: center; }
+        .thumb-wrap.active { border-color: var(--violet-main); }
+        .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .thumb-video-icon { color: var(--white); background: rgba(76,29,149,0.88); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; gap: 4px; }
+        .thumb-video-icon i { font-size: 20px; }
+        
+        .modal-info { flex: 1; min-width: 280px; text-align: left; }
+        .modal-info h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 10px; color: var(--violet-deep); }
+        .modal-info .price { font-size: 24px; color: var(--text-dark); font-weight: 600; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .modal-info .specs { margin-bottom: 25px; padding: 18px; background-color: var(--light-pink); border-radius: 10px; border: 1px solid var(--pink-border); }
+        .modal-info .specs p { font-size: 15px; margin-bottom: 8px; }
+        .write-review-link { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--violet-main); text-decoration: underline; cursor: pointer; }
+        
+        /* CART & ORDERS MODAL */
+        .cart-modal-content { max-width: 620px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--pink-soft); padding: 15px 0; }
+        .cart-item-info h4 { margin-bottom: 5px; color: var(--violet-deep); }
+        .cart-item-price { font-weight: 600; color: var(--violet-main); }
+        .remove-btn { background: none; border: none; color: #DB2777; cursor: pointer; font-size: 16px; padding: 5px; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; margin: 20px 0; color: var(--violet-deep); }
+
+        /* CUSTOMER ORDER CARD */
+        .order-track-card { background-color: var(--light-pink); border: 1px solid var(--pink-border); border-radius: 10px; padding: 16px; margin-bottom: 14px; text-align: left; }
+        .order-track-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+        .order-status-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #fff; }
+        .status-Pending { background-color: #EC4899; }
+        .status-Packed { background-color: #7C3AED; }
+        .status-Shipped { background-color: #4C1D95; }
+        .status-Delivered { background-color: #16A34A; }
+        .track-parcel-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background-color: var(--violet-main); color: var(--white); padding: 9px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; }
+        .track-parcel-btn:hover { background-color: var(--violet-deep); }
+
+        /* ZOOM MODAL */
+        #zoomModal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); text-align: center; }
+        .close-zoom { position: absolute; right: 30px; top: 20px; font-size: 40px; color: #FFF; cursor: pointer; }
+        .zoomed-image { max-width: 95%; max-height: 90vh; margin-top: 5vh; object-fit: contain; }
+
+        /* FOOTER */
+        footer { background: linear-gradient(135deg, var(--violet-deep), #3B0764); color: #F5D0FE; padding: 60px 10% 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; text-align: left; }
+        .footer-col h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 20px; color: var(--white); }
+        .footer-col p { font-size: 14px; margin-bottom: 12px; line-height: 1.6; opacity: 0.92; }
+        .policy-box { border-left: 3px solid #F472B6; padding-left: 15px; margin-top: 15px; }
+        .policy-box strong { color: var(--white); display: block; margin-bottom: 6px; }
+        .policy-text-display { white-space: pre-line; font-size: 14px; line-height: 1.6; color: #FCE7F3; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 18px; font-size: 13px; opacity: 0.85; }
+
+        /* FLOATING WHATSAPP */
+        .floating-wa { position: fixed; bottom: 25px; right: 25px; background-color: #25D366; color: white; border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; font-size: 35px; box-shadow: 0px 5px 15px rgba(0,0,0,0.3); z-index: 1500; transition: transform 0.3s ease; text-decoration: none; }
+        .floating-wa:hover { transform: scale(1.1); }
+
+        /* ADMIN PANEL STYLES */
+        #admin-panel { display: none; min-height: 100vh; background-color: #FAF5FF; padding-bottom: 60px; }
+        .admin-header { background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 500; box-shadow: 0 4px 12px rgba(76,29,149,0.2); }
+        .admin-header h2 { font-family: 'Playfair Display', serif; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+        .admin-header-actions { display: flex; gap: 10px; }
+        .admin-top-btn { background-color: var(--light-pink); color: var(--violet-deep); border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .admin-top-btn.logout { background-color: #DB2777; color: #fff; }
+
+        .admin-tabs { display: flex; background-color: var(--white); border-bottom: 1px solid var(--pink-border); overflow-x: auto; position: sticky; top: 62px; z-index: 499; }
+        .admin-tab-btn { flex: 1; min-width: 105px; padding: 14px 10px; border: none; background: transparent; color: var(--violet-muted); font-weight: 600; font-size: 13px; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; white-space: nowrap; }
+        .admin-tab-btn.active { color: var(--violet-deep); border-bottom-color: var(--violet-main); background-color: var(--light-pink); }
+
+        .admin-container { max-width: 960px; margin: 20px auto; padding: 0 15px; }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+
+        .admin-card { background-color: var(--white); border: 1px solid var(--pink-border); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(109,40,217,0.05); }
+        .admin-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 18px; color: var(--violet-deep); border-bottom: 1px solid var(--light-pink); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .form-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--violet-deep); }
+        .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--pink-border); border-radius: 8px; background-color: var(--white); color: var(--text-dark); font-size: 14px; outline: none; }
+        .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--violet-main); }
+
+        .media-slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 15px 0 20px; }
+        .media-slot { border: 2px dashed var(--pink-border); border-radius: 10px; padding: 12px; text-align: center; background-color: var(--light-pink); position: relative; }
+        .media-slot.video-slot { border-color: var(--violet-soft); background-color: #F5F3FF; }
+        .media-slot-label { font-size: 12px; font-weight: 600; margin-bottom: 8px; display: block; color: var(--violet-deep); }
+        .media-preview-box { height: 95px; background: var(--white); border-radius: 6px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--violet-muted); border: 1px solid var(--pink-soft); }
+        .media-preview-box img, .media-preview-box video { width: 100%; height: 100%; object-fit: cover; }
+        .media-slot input[type="file"] { width: 100%; font-size: 11px; }
+        .clear-media-btn { position: absolute; top: 6px; right: 6px; background: #DB2777; color: #fff; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; cursor: pointer; display: none; }
+
+        .admin-submit-btn { background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); border: none; padding: 14px 25px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s; }
+        .admin-submit-btn:hover { opacity: 0.92; }
+        .admin-cancel-btn { background-color: var(--violet-muted); color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; width: 100%; margin-top: 10px; display: none; }
+
+        .admin-list-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; background-color: var(--light-pink); border: 1px solid var(--pink-soft); border-radius: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .admin-item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .admin-item-thumb { width: 58px; height: 58px; border-radius: 6px; object-fit: cover; background: var(--white); flex-shrink: 0; }
+        .admin-item-meta h4 { font-size: 15px; color: var(--violet-deep); margin-bottom: 3px; }
+        .admin-item-meta p { font-size: 13px; color: var(--violet-muted); }
+        .admin-item-actions { display: flex; gap: 8px; }
+        .btn-edit { background-color: var(--violet-main); color: #fff; border: none; padding: 7px 12px; border-radius: 5px; font-size: 13px; cursor: pointer; }
+        .btn-del { background-color: #DB2777; color: #fff; border: none; padding: 7px 12px; border-radius: 5px; font-size: 13px; cursor: pointer; }
+        .btn-save-sm { background-color: #16A34A; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+        .discount-live-preview { background: #FCE7F3; color: #BE185D; padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-bottom: 15px; display: none; }
+
+        @media (max-width: 768px) {
+            .modal-content { margin: 6% auto; padding: 18px; }
+            .main-img-box { height: 280px; }
+            .hero-text h1 { font-size: 26px; }
+            .floating-wa { bottom: 15px; right: 15px; width: 50px; height: 50px; font-size: 30px; }
+            .logo { font-size: 30px; }
+            .brand-name { font-size: 30px; }
+            .videos-section h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SPLASH SCREEN & PASSWORD / GOOGLE LOGIN -->
+    <div id="intro-page">
+        <div class="intro-container" id="introContainer">
+            <h1 class="brand-name">FLACSON STORE</h1>
+            
+            <div class="login-section">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Login</button>
+                    <button type="button" class="auth-tab" id="tabSignupBtn" onclick="switchAuthMode('signup')">Sign Up</button>
+                </div>
+
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <div class="phone-wrapper">
+                        <span class="country-code">+91</span>
+                        <input type="tel" id="mobileInput" class="mobile-input" placeholder="Enter 10-digit Mobile Number" maxlength="10">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="phone-wrapper">
+                        <input type="password" id="passwordInput" class="mobile-input" placeholder="Enter Password">
+                    </div>
+                </div>
+
+                <div class="input-group" id="confirmPasswordGroup" style="display: none;">
+                    <label>Confirm Password</label>
+                    <div class="phone-wrapper">
+                        <input type="password" id="confirmPasswordInput" class="mobile-input" placeholder="Re-enter Password">
+                    </div>
+                </div>
+
+                <button class="continue-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">Login</button>
+
+                <div class="divider">OR</div>
+
+                <button type="button" class="google-btn" onclick="signInWithGoogle()">
+                    <i class="fa-brands fa-google"></i> Continue with Google
+                </button>
+
+                <div class="divider">OR USE APP</div>
+                <div class="app-options">
+                    <button class="app-btn" type="button" onclick="alert('Android app coming soon on Play Store.')"><i class="fa-brands fa-android"></i> Android</button>
+                    <button class="app-btn" type="button" onclick="alert('iOS app coming soon on App Store.')"><i class="fa-brands fa-apple"></i> Apple</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ADMIN DASHBOARD PANEL -->
+    <div id="admin-panel">
+        <div class="admin-header">
+            <h2><i class="fa-solid fa-crown"></i> Flacson Admin</h2>
+            <div class="admin-header-actions">
+                <button class="admin-top-btn" onclick="switchToStoreView()"><i class="fa-solid fa-store"></i> Live Store</button>
+                <button class="admin-top-btn logout" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" onclick="openAdminTab('tab-products', this)"><i class="fa-solid fa-gem"></i> Products</button>
+            <button class="admin-tab-btn" onclick="openAdminTab('tab-orders', this)"><i class="fa-solid fa-truck-fast"></i> Orders</button>
+            <button class="admin-tab-btn" onclick="openAdminTab('tab-videos', this)"><i class="fa-solid fa-clapperboard"></i> Videos</button>
+            <button class="admin-tab-btn" onclick="openAdminTab('tab-categories', this)"><i class="fa-solid fa-tags"></i> Categories</button>
+            <button class="admin-tab-btn" onclick="openAdminTab('tab-hero', this)"><i class="fa-solid fa-images"></i> Hero</button>
+            <button class="admin-tab-btn" onclick="openAdminTab('tab-ads', this)"><i class="fa-solid fa-bullhorn"></i> Ads & Bar</button>
+            <button class="admin-tab-btn" onclick="openAdminTab('tab-info', this)"><i class="fa-solid fa-circle-info"></i> Store Info</button>
+        </div>
+
+        <div class="admin-container">
+            <!-- TAB 1: PRODUCTS -->
+            <div id="tab-products" class="admin-section active">
+                <div class="admin-card">
+                    <h3 id="productFormTitle">Add New Product</h3>
+                    <input type="hidden" id="editProductId">
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Product Name *</label>
+                            <input type="text" id="adminProdName" placeholder="e.g. Royal Kundan Choker">
+                        </div>
+                        <div class="form-field">
+                            <label>Category *</label>
+                            <select id="adminProdCategory"></select>
+                        </div>
+                        <div class="form-field">
+                            <label>MRP / Original Price (₹)</label>
+                            <input type="number" id="adminProdMrp" placeholder="e.g. 1599" oninput="updateDiscountPreview()">
+                        </div>
+                        <div class="form-field">
+                            <label>Selling Price (₹) *</label>
+                            <input type="number" id="adminProdPrice" placeholder="e.g. 1199" oninput="updateDiscountPreview()">
+                        </div>
+                        <div class="form-field">
+                            <label>Material</label>
+                            <input type="text" id="adminProdMaterial" placeholder="e.g. Brass & Copper Alloy">
+                        </div>
+                        <div class="form-field">
+                            <label>Plating / Finish</label>
+                            <input type="text" id="adminProdPlating" placeholder="e.g. Antique Matte Gold">
+                        </div>
+                        <div class="form-field">
+                            <label>Badge (Optional)</label>
+                            <input type="text" id="adminProdBadge" placeholder="e.g. Bestseller, New Arrival">
+                        </div>
+                        <div class="form-field">
+                            <label>Rating Text</label>
+                            <input type="text" id="adminProdRating" value="⭐⭐⭐⭐⭐ (New)">
+                        </div>
+                    </div>
+
+                    <div id="discountLivePreview" class="discount-live-preview"></div>
+
+                    <label style="font-size: 13px; font-weight: 600; color: var(--violet-deep); display:block; margin-top:10px;">
+                        Product Media (Slot 1: Short Video, Slots 2-4: Photos)
+                    </label>
+                    <div class="media-slots-grid">
+                        <div class="media-slot video-slot">
+                            <button type="button" class="clear-media-btn" id="clearVideoBtn" onclick="clearMediaSlot('video')">×</button>
+                            <span class="media-slot-label"><i class="fa-solid fa-video"></i> 1. Short Video</span>
+                            <div class="media-preview-box" id="previewVideoBox">No Video</div>
+                            <input type="file" id="uploadVideo" accept="video/*" onchange="handleFileUpload(this, 'video')">
+                        </div>
+                        <div class="media-slot">
+                            <button type="button" class="clear-media-btn" id="clearImg0Btn" onclick="clearMediaSlot('img0')">×</button>
+                            <span class="media-slot-label"><i class="fa-solid fa-image"></i> 2. Main Photo *</span>
+                            <div class="media-preview-box" id="previewImg0Box">Photo 1</div>
+                            <input type="file" id="uploadImg0" accept="image/*" onchange="handleFileUpload(this, 'img0')">
+                        </div>
+                        <div class="media-slot">
+                            <button type="button" class="clear-media-btn" id="clearImg1Btn" onclick="clearMediaSlot('img1')">×</button>
+                            <span class="media-slot-label"><i class="fa-solid fa-image"></i> 3. Photo 2</span>
+                            <div class="media-preview-box" id="previewImg1Box">Photo 2</div>
+                            <input type="file" id="uploadImg1" accept="image/*" onchange="handleFileUpload(this, 'img1')">
+                        </div>
+                        <div class="media-slot">
+                            <button type="button" class="clear-media-btn" id="clearImg2Btn" onclick="clearMediaSlot('img2')">×</button>
+                            <span class="media-slot-label"><i class="fa-solid fa-image"></i> 4. Photo 3</span>
+                            <div class="media-preview-box" id="previewImg2Box">Photo 3</div>
+                            <input type="file" id="uploadImg2" accept="image/*" onchange="handleFileUpload(this, 'img2')">
+                        </div>
+                    </div>
+
+                    <button class="admin-submit-btn" id="saveProductBtn" onclick="saveProductFromAdmin()">
+                        <i class="fa-solid fa-plus-circle"></i> Publish Product
+                    </button>
+                    <button class="admin-cancel-btn" id="cancelEditBtn" onclick="resetProductForm()">Cancel Edit</button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>All Listed Products (<span id="adminProdCount">0</span>)</h3>
+                    <div id="adminProductList"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ORDERS -->
+            <div id="tab-orders" class="admin-section">
+                <div class="admin-card">
+                    <h3>Add / Update Customer Order</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Customer Mobile Number *</label>
+                            <input type="tel" id="adminOrdPhone" placeholder="10-digit mobile number" maxlength="10">
+                        </div>
+                        <div class="form-field">
+                            <label>Product / Order Summary *</label>
+                            <input type="text" id="adminOrdItems" placeholder="e.g. Antique Gold Necklace Set x1">
+                        </div>
+                        <div class="form-field">
+                            <label>Total Amount (₹)</label>
+                            <input type="number" id="adminOrdAmount" placeholder="e.g. 1299">
+                        </div>
+                        <div class="form-field">
+                            <label>Order Status</label>
+                            <select id="adminOrdStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Packed">Packed</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom: 15px;">
+                        <label>Courier Tracking Link (DTDC / Delhivery / India Post / BlueDart)</label>
+                        <input type="url" id="adminOrdTrackLink" placeholder="https://www.delhivery.com/track/package/...">
+                    </div>
+                    <button class="admin-submit-btn" onclick="addOrderFromAdmin()">
+                        <i class="fa-solid fa-box"></i> Save Customer Order
+                    </button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Customer Orders (<span id="adminOrdersCount">0</span>)</h3>
+                    <div id="adminOrdersList"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: HOME VIDEOS -->
+            <div id="tab-videos" class="admin-section">
+                <div class="admin-card">
+                    <h3>Add Home Page Product Video</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Video Title *</label>
+                            <input type="text" id="adminHomeVidTitle" placeholder="e.g. New Bridal Necklace Launch">
+                        </div>
+                        <div class="form-field">
+                            <label>Subtitle / Tag</label>
+                            <input type="text" id="adminHomeVidTag" placeholder="e.g. Wholesale ₹1299">
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom: 15px;">
+                        <label>Upload Short Video (Max 20MB)</label>
+                        <input type="file" id="uploadHomeVideo" accept="video/*" onchange="handleHomeVideoSelect(this)">
+                    </div>
+                    <button class="admin-submit-btn" onclick="saveHomeVideoFromAdmin()">
+                        <i class="fa-solid fa-clapperboard"></i> Add Video to Home Page
+                    </button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Uploaded Home Videos (<span id="adminHomeVidCount">0</span>)</h3>
+                    <div id="adminHomeVideosList"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CATEGORIES -->
+            <div id="tab-categories" class="admin-section">
+                <div class="admin-card">
+                    <h3>Manage Categories</h3>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" id="newCategoryInput" placeholder="Enter new category name (e.g. Choker Set)" style="flex:1; padding:12px; border:1px solid var(--pink-border); border-radius:8px;">
+                        <button class="admin-submit-btn" style="width:auto;" onclick="addCategoryFromAdmin()">+ Add</button>
+                    </div>
+                    <div id="adminCategoryList"></div>
+                </div>
+            </div>
+
+            <!-- TAB 5: HERO -->
+            <div id="tab-hero" class="admin-section">
+                <div class="admin-card">
+                    <h3>Hero Banner Headline</h3>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Main Hero Text (Use new line for line break)</label>
+                        <textarea id="adminHeroHeadline" rows="3"></textarea>
+                    </div>
+                    <button class="admin-submit-btn" onclick="saveHeroHeadline()">Update Headline</button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Hero Slider Images</h3>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Upload New Banner Image (from Gallery)</label>
+                        <input type="file" id="uploadHeroImg" accept="image/*" onchange="addHeroBannerFromAdmin(this)">
+                    </div>
+                    <div id="adminHeroList"></div>
+                </div>
+            </div>
+
+            <!-- TAB 6: ADS & BAR -->
+            <div id="tab-ads" class="admin-section">
+                <div class="admin-card">
+                    <h3>Top Announcement Bar</h3>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Scrolling Notice Text</label>
+                        <input type="text" id="adminAnnouncementInput">
+                    </div>
+                    <button class="admin-submit-btn" onclick="saveAnnouncementText()">Update Top Bar</button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Advertisement Banner Settings</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Show Ad Section on Website?</label>
+                            <select id="adminAdEnabled">
+                                <option value="true">ON (Visible)</option>
+                                <option value="false">OFF (Hidden)</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Advertiser Target Link (URL)</label>
+                            <input type="url" id="adminAdLink" placeholder="https://company-website.com">
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom: 15px;">
+                        <label>Upload Ad Banner Image</label>
+                        <input type="file" id="uploadAdImg" accept="image/*" onchange="handleAdImageUpload(this)">
+                    </div>
+                    <div id="adminAdPreview" style="margin-bottom: 15px;"></div>
+                    <button class="admin-submit-btn" onclick="saveAdSettings()">Save Ad Settings</button>
+                </div>
+            </div>
+
+            <!-- TAB 7: STORE INFO -->
+            <div id="tab-info" class="admin-section">
+                <div class="admin-card">
+                    <h3>Edit About Us Section</h3>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>About Heading</label>
+                        <input type="text" id="adminAboutTitle" placeholder="About Us">
+                    </div>
+                    <div class="form-field" style="margin-bottom: 15px;">
+                        <label>About Us Description</label>
+                        <textarea id="adminAboutText" rows="5"></textarea>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Edit Contact & Return Policy</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Phone / WhatsApp Number (10 digits)</label>
+                            <input type="tel" id="adminContactPhone" maxlength="10" placeholder="9875672872">
+                        </div>
+                        <div class="form-field">
+                            <label>Contact Email</label>
+                            <input type="email" id="adminContactEmail" placeholder="contact@flacson.com">
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Store Address</label>
+                        <input type="text" id="adminContactAddress" placeholder="Shibpur, Howrah, West Bengal">
+                    </div>
+                    <div class="form-field" style="margin-bottom: 15px;">
+                        <label>Return & Refund Policy Text</label>
+                        <textarea id="adminPolicyText" rows="4"></textarea>
+                    </div>
+                    <button class="admin-submit-btn" onclick="saveStoreInfoFromAdmin()">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Store Info
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MAIN CUSTOMER STORE -->
+    <div id="main-store">
+        <div class="announcement-bar">
+            <marquee behavior="scroll" direction="left" scrollamount="6" id="announcementMarquee">
+                Welcome to Flacson Store | Minimum Wholesale Order: ₹2000 | Dispatch within 24 Hours | Strictly No Returns on Wholesale Orders
+            </marquee>
+        </div>
+
+        <header>
+            <div class="logo">FLACSON STORE</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li class="dropdown" id="catMenu" onclick="event.stopPropagation(); this.classList.toggle('active')">
+                        <a href="javascript:void(0)">Categories <i class="fa-solid fa-caret-down"></i></a>
+                        <div class="dropdown-content" id="headerCatDropdown"></div>
+                    </li>
+                    <li><a href="#shop-page">Shop</a></li>
+                    <li><a href="#about-page">About</a></li>
+                    <li><a href="#contact-footer">Contact</a></li>
+                    <li>
+                        <a href="javascript:void(0)" onclick="openOrdersModal()" class="orders-nav-icon">
+                            <i class="fa-solid fa-truck-fast"></i> Orders
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" onclick="openCartModal()" class="cart-nav-icon">
+                            <i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" id="headerAdminBtn" onclick="openAdminDashboard()" class="admin-switch-btn">
+                            <i class="fa-solid fa-crown"></i> Admin
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" id="headerLogoutBtn" onclick="logoutAdmin()" class="logout-nav-icon">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-slider" id="heroSliderContainer"></div>
+            <div class="hero-text">
+                <h1 id="heroHeadlineDisplay">Premium Imitation<br>Jewellery & Jewellery-<br>Making Materials</h1>
+                <a href="#shop-page" style="text-decoration: none;"><button class="shop-btn">EXPLORE NOW</button></a>
+            </div>
+        </section>
+
+        <section id="latest-videos" class="videos-section">
+            <h2>Latest Product Videos</h2>
+            <p class="videos-subtitle">Watch our newest arrivals & wholesale designs in action</p>
+            <div class="videos-grid" id="homeVideosGrid"></div>
+        </section>
+
+        <section id="about-page" class="about-section">
+            <h2 id="aboutHeadingDisplay">About Us</h2>
+            <p class="about-content" id="aboutTextDisplay"></p>
+        </section>
+
+        <div class="ad-banner-container" id="adSectionWrapper">
+            <span class="ad-label">- Advertisement -</span>
+            <a href="https://example-advertiser.com" target="_blank" id="ad-link">
+                <img src="https://via.placeholder.com/1000x120/FCE4EC/4C1D95?text=Your+Advertisement+Banner+Here" alt="Advertisement" class="ad-banner" id="ad-image">
+            </a>
+        </div>
+
+        <section id="shop-page" class="shop-section">
+            <h2>Our Collection</h2>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for 'Ring', 'Antique', 'Wire'..." onkeyup="searchProducts()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="filter-sort-wrapper">
+                <div class="shop-categories" id="filter-buttons"></div>
+                <select id="sortSelect" onchange="applySort()">
+                    <option value="default">Sort by: Default</option>
+                    <option value="lowToHigh">Price: Low to High</option>
+                    <option value="highToLow">Price: High to Low</option>
+                </select>
+            </div>
+            
+            <div class="product-grid" id="dynamic-product-grid"></div>
+        </section>
+
+        <section class="testimonials">
+            <h2>Customer Reviews</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Amazing quality for wholesale. The oxidized necklaces are exactly as shown. Highly recommended for resellers!"</p>
+                    <div class="review-author">- Priya Sharma</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Best place to buy raw materials. The brass wire quality is perfect for my handmade jewellery business."</p>
+                    <div class="review-author">- Anjali Crafts</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐</div>
+                    <p>"Very transparent return policy and excellent customer support on WhatsApp. Will buy again."</p>
+                    <div class="review-author">- Neha Gupta</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>How to place a wholesale order?</summary>
+                    <p>Simply add all the required items to your Cart and click "Checkout on WhatsApp". Your complete order list along with the total bill will be sent directly to our team for confirmation.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the minimum order quantity?</summary>
+                    <p>To avail wholesale prices, the minimum cart value should be ₹2,000. There is no restriction on the number of individual pieces as long as the minimum value is met.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How can I track my parcel?</summary>
+                    <p>Click on the "Orders" button in the top menu. Once your order is dispatched, your courier tracking link will appear directly inside your order card.</p>
+                </details>
+            </div>
+        </section>
+
+        <footer id="contact-footer">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>FLACSON STORE</h3>
+                    <p>Premium Imitation Jewellery & Raw Materials directly from the manufacturer.</p>
+                    <div class="policy-box">
+                        <strong>Return & Refund Policy:</strong>
+                        <p class="policy-text-display" id="footerPolicyDisplay"></p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fa-solid fa-phone" style="margin-right: 10px;"></i> <span id="footerPhoneDisplay">+91 9875672872</span></p>
+                    <p><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> <span id="footerEmailDisplay">contact@flacson.com</span></p>
+                    <p><i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> <span id="footerAddressDisplay">Shibpur, Howrah, West Bengal</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Flacson Store. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+        <a id="floatingWaBtn" href="https://wa.me/919875672872?text=Hello%20Flacson%20Store!%20I%20have%20an%20enquiry." class="floating-wa" target="_blank" title="Chat with us on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- MODALS -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('productModal')">&times;</span>
+            <div class="modal-body">
+                <div class="modal-images">
+                    <div class="main-img-box" id="modalMainMediaBox"></div>
+                    <div class="thumbnail-row" id="modalThumbnails"></div>
+                    <p id="modalZoomHint" style="font-size: 12px; text-align: center; margin-top: 5px; opacity: 0.7;">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i> Tap photo to zoom
+                    </p>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle">Product Name</h2>
+                    <div class="rating-stars" id="modalRating">⭐⭐⭐⭐⭐</div>
+                    <div class="price" id="modalPrice">₹0</div>
+                    <div class="specs">
+                        <p><strong>Material:</strong> <span id="modalMaterial">Brass Alloy</span></p>
+                        <p><strong>Plating:</strong> <span id="modalPlating">Gold</span></p>
+                        <p><strong>Category:</strong> <span id="modalCategory">Jewellery</span></p>
+                    </div>
+                    
+                    <div style="display:flex; gap:10px; margin-top:20px;">
+                        <button class="cart-add-btn" id="modalAddCartBtn" title="Add to Cart">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                        <button class="wa-btn" id="modalBuyNowBtn" style="flex:1; padding: 14px;">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> BUY NOW
+                        </button>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <span class="write-review-link" onclick="alert('Review submission will open after purchase verification.')">Write a Product Review</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-modal" onclick="closeModal('cartModal')">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 20px; color: var(--violet-deep);">Your Cart</h2>
+            <div id="cartItemsList" style="max-height: 400px; overflow-y: auto; padding-right: 10px;"></div>
+            <div class="cart-total">
+                <span>Total Amount:</span>
+                <span id="cartTotalDisplay">₹0</span>
+            </div>
+            <button class="wa-btn" style="width:100%; padding: 15px; font-size: 16px;" onclick="checkoutOnWhatsApp()">
+                <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> CHECKOUT ON WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <div id="ordersModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-modal" onclick="closeModal('ordersModal')">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; color: var(--violet-deep);">
+                <i class="fa-solid fa-truck-fast"></i> My Orders & Tracking
+            </h2>
+            <p style="font-size: 13px; color: var(--violet-muted); margin-bottom: 16px;">Check your order status & live courier tracking link</p>
+            
+            <div style="display: flex; gap: 8px; margin-bottom: 18px;">
+                <input type="tel" id="trackPhoneInput" placeholder="Enter 10-digit Mobile Number" maxlength="10" style="flex:1; padding:11px; border:1px solid var(--pink-border); border-radius:8px; background:#fff;">
+                <button class="admin-submit-btn" style="width:auto; padding:10px 18px;" onclick="renderCustomerOrders()">Track</button>
+            </div>
+
+            <div id="customerOrdersList" style="max-height: 380px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <div id="zoomModal" class="modal" style="background-color: rgba(0,0,0,0.95); z-index: 3000;">
+        <span class="close-zoom" onclick="closeModal('zoomModal')">&times;</span>
+        <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+            <img id="zoomedImg" class="zoomed-image" src="">
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PHONE = "9875672872";
+        const SESSION_KEY = "flacsonSession";
+        let isAdminLoggedIn = false;
+        let currentUserPhone = "";
+        let currentUserEmail = "";
+        let authMode = "login";
+        let heroSliderTimer = null;
+
+        const DEFAULT_CATEGORIES = [
+            "Finger Ring", "Customise Jewellery", "Bracelet", "Necklaces",
+            "Wrist Watches", "Earrings", "Mangtika", "Mehendi Challa",
+            "Armlate", "Raw Materials"
+        ];
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 101, name: "Antique Gold Necklace Set", mrp: 1599, price: 1299, category: "Necklaces",
+                badge: "Bestseller", material: "Brass & Copper Alloy", plating: "Antique Matte Gold",
+                rating: "⭐⭐⭐⭐⭐ (12 Reviews)", video: "",
+                images: [
+                    "https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Necklace+Main",
+                    "https://via.placeholder.com/600x600/EDE9FE/4C1D95?text=Necklace+Side"
+                ]
+            },
+            {
+                id: 102, name: "Classic Drop Earrings", mrp: 699, price: 499, category: "Earrings",
+                badge: "New Arrival", material: "Mixed Alloy", plating: "Silver Oxidized",
+                rating: "⭐⭐⭐⭐ (8 Reviews)", video: "",
+                images: [
+                    "https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Earring+Main",
+                    "https://via.placeholder.com/600x600/EDE9FE/4C1D95?text=Earring+Back"
+                ]
+            },
+            {
+                id: 103, name: "Premium Brass Crafting Wire", mrp: 250, price: 199, category: "Raw Materials",
+                badge: "Hot Deal", material: "100% Solid Brass", plating: "None (Raw)",
+                rating: "⭐⭐⭐⭐⭐ (25 Reviews)", video: "",
+                images: [
+                    "https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Wire+Roll",
+                    "https://via.placeholder.com/600x600/EDE9FE/4C1D95?text=Wire+Thickness"
+                ]
+            },
+            {
+                id: 104, name: "Oxidized Silver Finger Ring", mrp: 399, price: 299, category: "Finger Ring",
+                badge: "", material: "German Silver Alloy", plating: "Oxidized",
+                rating: "⭐⭐⭐⭐ (15 Reviews)", video: "",
+                images: [
+                    "https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Ring+Main",
+                    "https://via.placeholder.com/600x600/EDE9FE/4C1D95?text=Ring+Side"
+                ]
+            }
+        ];
+
+        const DEFAULT_HOME_VIDEOS = [
+            { id: 1, title: "New Bridal Collection", tag: "Upload from Admin > Videos", src: "" },
+            { id: 2, title: "Oxidized Wholesale Lot", tag: "Upload from Admin > Videos", src: "" },
+            { id: 3, title: "Raw Materials Showcase", tag: "Upload from Admin > Videos", src: "" }
+        ];
+
+        const DEFAULT_HERO = {
+            headline: "Premium Imitation\nJewellery & Jewellery-\nMaking Materials",
+            slides: [
+                "https://via.placeholder.com/1200x800/FCE4EC/4C1D95?text=Flacson+Slider+1",
+                "https://via.placeholder.com/1200x800/EDE9FE/4C1D95?text=Flacson+Slider+2"
+            ]
+        };
+
+        const DEFAULT_AD = {
+            enabled: true,
+            link: "https://example-advertiser.com",
+            image: "https://via.placeholder.com/1000x120/FCE4EC/4C1D95?text=Your+Advertisement+Banner+Here"
+        };
+
+        const DEFAULT_ANNOUNCEMENT = "Welcome to Flacson Store | Minimum Wholesale Order: ₹2000 | Dispatch within 24 Hours | Strictly No Returns on Wholesale Orders";
+
+        const DEFAULT_STORE_INFO = {
+            aboutTitle: "About Us",
+            aboutText: "Welcome to Flacson Store. We are passionate creators and direct manufacturers specializing in premium handmade imitation jewellery. Our vision is simple: to bring elegant, uniquely crafted jewellery to everyone at the best wholesale prices. Because we manufacture our products directly in Howrah, we eliminate middleman costs, ensuring you get uncompromising quality and finishing at the most affordable rates.",
+            phone: "9875672872",
+            email: "contact@flacson.com",
+            address: "Shibpur, Howrah, West Bengal",
+            policy: "Returns accepted ONLY for damaged or wrong products received.\nNo returns based on personal preference or dislike.\nStrictly No Return on Wholesale Orders."
+        };
+
+        let productsDatabase = [];
+        let categoriesList = [];
+        let homeVideosList = [];
+        let ordersDatabase = [];
+        let heroConfig = {};
+        let adConfig = {};
+        let storeInfo = {};
+        let announcementText = DEFAULT_ANNOUNCEMENT;
+        let currentDisplayData = [];
+        let activeCategoryFilter = "All";
+        let cart = JSON.parse(localStorage.getItem('flacsonCart')) || [];
+
+        let tempMedia = { video: "", img0: "", img1: "", img2: "" };
+        let tempHomeVideoSrc = "";
+        let tempAdImage = "";
+
+        function getActiveWhatsAppNumber() {
+            const clean = (storeInfo.phone || "9875672872").replace(/\D/g, '');
+            return clean.length === 10 ? "91" + clean : clean;
+        }
+
+        // INDEXEDDB
+        const DB_NAME = "FlacsonStoreDB";
+        const STORE_NAME = "storeData";
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = e => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+                };
+                req.onsuccess = e => resolve(e.target.result);
+                req.onerror = e => reject(e.target.error);
+            });
+        }
+
+        async function dbGet(key) {
+            try {
+                const db = await openDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, "readonly");
+                    const req = tx.objectStore(STORE_NAME).get(key);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => resolve(null);
+                });
+            } catch { return null; }
+        }
+
+        async function dbSet(key, value) {
+            try {
+                const db = await openDB();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORE_NAME, "readwrite");
+                    tx.objectStore(STORE_NAME).put(value, key);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = e => reject(e.target.error);
+                });
+            } catch {
+                alert("Storage error: Video/Image file bohot badi ho sakti hai.");
+                return false;
+            }
+        }
+
+        async function initAppData() {
+            productsDatabase = (await dbGet('products')) || [...DEFAULT_PRODUCTS];
+            categoriesList = (await dbGet('categories')) || [...DEFAULT_CATEGORIES];
+            homeVideosList = (await dbGet('homeVideos')) || [...DEFAULT_HOME_VIDEOS];
+            ordersDatabase = (await dbGet('orders')) || [];
+            heroConfig = (await dbGet('hero')) || JSON.parse(JSON.stringify(DEFAULT_HERO));
+            adConfig = (await dbGet('ad')) || JSON.parse(JSON.stringify(DEFAULT_AD));
+            storeInfo = (await dbGet('storeInfo')) || JSON.parse(JSON.stringify(DEFAULT_STORE_INFO));
+            announcementText = (await dbGet('announcement')) || DEFAULT_ANNOUNCEMENT;
+
+            currentDisplayData = [...productsDatabase];
+            renderAllStoreElements();
+            updateCartUI();
+            restoreSession();
+        }
+
+        // SESSION PERSISTENCE & AUTH
+        function saveSession(sessionObj) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        }
+
+        function restoreSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                if (!raw) return;
+                const session = JSON.parse(raw);
+                if (!session || !session.type) return;
+
+                if (session.type === "phone" && /^\d{10}$/.test(session.phone || "")) {
+                    completeLogin(session.phone, { persist: false, openAdminOnReload: session.phone === ADMIN_PHONE });
+                } else if (session.type === "google" && session.email) {
+                    currentUserPhone = "google_user";
+                    currentUserEmail = session.email;
+                    isAdminLoggedIn = false;
+                    document.getElementById('intro-page').style.display = 'none';
+                    document.getElementById('headerAdminBtn').style.display = 'none';
+                    switchToStoreView();
+                }
+            } catch {
+                localStorage.removeItem(SESSION_KEY);
+            }
+        }
+
+        setTimeout(() => {
+            const intro = document.getElementById('introContainer');
+            if (intro) intro.classList.add('show-login');
+        }, 1600);
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+            document.getElementById('tabSignupBtn').classList.toggle('active', mode === 'signup');
+            document.getElementById('confirmPasswordGroup').style.display = mode === 'signup' ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').innerText = mode === 'signup' ? 'Create Account' : 'Login';
+        }
+
+        function completeLogin(phone, options = {}) {
+            const { persist = true, openAdminOnReload = true } = options;
+            currentUserPhone = phone;
+            currentUserEmail = "";
+            if (persist) {
+                saveSession({ type: "phone", phone });
+            }
+            document.getElementById('intro-page').style.display = 'none';
+            if (phone === ADMIN_PHONE) {
+                isAdminLoggedIn = true;
+                document.getElementById('headerAdminBtn').style.display = 'flex';
+                if (openAdminOnReload) {
+                    openAdminDashboard();
+                } else {
+                    switchToStoreView();
+                }
+            } else {
+                isAdminLoggedIn = false;
+                document.getElementById('headerAdminBtn').style.display = 'none';
+                switchToStoreView();
+            }
+        }
+
+        function handleAuthSubmit() {
+            const phone = document.getElementById('mobileInput').value.trim();
+            const pass = document.getElementById('passwordInput').value;
+            const confirmPass = document.getElementById('confirmPasswordInput').value;
+
+            if (!/^\d{10}$/.test(phone)) { alert("Please enter a valid 10-digit mobile number."); return; }
+            if (pass.length < 4) { alert("Password kam se kam 4 characters ka hona chahiye."); return; }
+
+            const users = JSON.parse(localStorage.getItem('flacsonUsers') || '{}');
+
+            if (authMode === 'signup') {
+                if (pass !== confirmPass) { alert("Password aur Confirm Password match nahi kar rahe."); return; }
+                users[phone] = pass;
+                localStorage.setItem('flacsonUsers', JSON.stringify(users));
+                completeLogin(phone);
+            } else {
+                if (!users[phone]) {
+                    alert("Is number ka account nahi mila. Pehle Sign Up tab se account banayein.");
+                    return;
+                }
+                if (users[phone] !== pass) {
+                    alert("Galat password! Sahi password enter karein.");
+                    return;
+                }
+                completeLogin(phone);
+            }
+        }
+
+        function signInWithGoogle() {
+            const email = prompt("Sign in with Google\nEnter your Gmail address:", localStorage.getItem('flacsonGoogleUser') || "");
+            if (!email) return;
+            const cleanEmail = email.trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+                alert("Please enter a valid Gmail address.");
+                return;
+            }
+            localStorage.setItem('flacsonGoogleUser', cleanEmail);
+            saveSession({ type: "google", email: cleanEmail });
+            currentUserPhone = "google_user";
+            currentUserEmail = cleanEmail;
+            isAdminLoggedIn = false;
+            document.getElementById('intro-page').style.display = 'none';
+            document.getElementById('headerAdminBtn').style.display = 'none';
+            switchToStoreView();
+        }
+
+        function openAdminDashboard() {
+            if (currentUserPhone !== ADMIN_PHONE) {
+                alert("Admin access sirf authorized admin account ke liye hai.");
+                return;
+            }
+            isAdminLoggedIn = true;
+            document.getElementById('main-store').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+            renderAdminAll();
+            window.scrollTo(0, 0);
+        }
+
+        function switchToStoreView() {
+            document.getElementById('admin-panel').style.display = 'none';
+            const store = document.getElementById('main-store');
+            store.style.display = 'block';
+            setTimeout(() => { store.style.opacity = '1'; }, 50);
+            renderAllStoreElements();
+            window.scrollTo(0, 0);
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            currentUserPhone = "";
+            currentUserEmail = "";
+            localStorage.removeItem(SESSION_KEY);
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('main-store').style.display = 'none';
+            document.getElementById('headerAdminBtn').style.display = 'none';
+            document.getElementById('intro-page').style.display = 'flex';
+            document.getElementById('mobileInput').value = '';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('confirmPasswordInput').value = '';
+            switchAuthMode('login');
+        }
+
+        window.onclick = function(e) {
+            const catMenu = document.getElementById('catMenu');
+            if (catMenu && !e.target.closest('#catMenu')) catMenu.classList.remove('active');
+        };
+
+        // RENDER STOREFRONT
+        function renderAllStoreElements() {
+            document.getElementById('announcementMarquee').innerText = announcementText;
+
+            document.getElementById('heroHeadlineDisplay').innerHTML = heroConfig.headline.replace(/\n/g, '<br>');
+            const sliderBox = document.getElementById('heroSliderContainer');
+            sliderBox.innerHTML = '';
+            heroConfig.slides.forEach((src, i) => {
+                sliderBox.innerHTML += `<img src="${src}" class="slide ${i === 0 ? 'active' : ''}">`;
+            });
+            startHeroSlider();
+
+            document.getElementById('aboutHeadingDisplay').innerText = storeInfo.aboutTitle || "About Us";
+            document.getElementById('aboutTextDisplay').innerText = storeInfo.aboutText || DEFAULT_STORE_INFO.aboutText;
+            document.getElementById('footerPhoneDisplay').innerText = "+91 " + (storeInfo.phone || "9875672872");
+            document.getElementById('footerEmailDisplay').innerText = storeInfo.email || "contact@flacson.com";
+            document.getElementById('footerAddressDisplay').innerText = storeInfo.address || "Shibpur, Howrah, West Bengal";
+            document.getElementById('footerPolicyDisplay').innerText = storeInfo.policy || DEFAULT_STORE_INFO.policy;
+            document.getElementById('floatingWaBtn').href = `https://wa.me/${getActiveWhatsAppNumber()}?text=${encodeURIComponent("Hello Flacson Store! I have an enquiry.")}`;
+
+            renderHomeVideos();
+
+            const adWrap = document.getElementById('adSectionWrapper');
+            if (adConfig.enabled) {
+                adWrap.style.display = 'block';
+                document.getElementById('ad-link').href = adConfig.link || '#';
+                document.getElementById('ad-image').src = adConfig.image;
+            } else {
+                adWrap.style.display = 'none';
+            }
+
+            const drop = document.getElementById('headerCatDropdown');
+            drop.innerHTML = '';
+            categoriesList.forEach(cat => {
+                drop.innerHTML += `<a href="#shop-page" onclick="filterProducts('${cat.replace(/'/g, "\\'")}')">${cat}</a>`;
+            });
+
+            const pillsBox = document.getElementById('filter-buttons');
+            pillsBox.innerHTML = `<button class="category-pill ${activeCategoryFilter === 'All' ? 'active' : ''}" onclick="filterProducts('All')">All Products</button>`;
+            categoriesList.forEach(cat => {
+                const isAct = activeCategoryFilter === cat ? 'active' : '';
+                pillsBox.innerHTML += `<button class="category-pill ${isAct}" onclick="filterProducts('${cat.replace(/'/g, "\\'")}')">${cat}</button>`;
+            });
+
+            filterProducts(activeCategoryFilter, true);
+        }
+
+        function renderHomeVideos() {
+            const grid = document.getElementById('homeVideosGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            homeVideosList.forEach(v => {
+                const mediaHTML = v.src
+                    ? `<video src="${v.src}" controls muted playsinline preload="metadata"></video>`
+                    : `<div class="video-placeholder"><i class="fa-solid fa-clapperboard"></i>No Video Uploaded Yet</div>`;
+                grid.innerHTML += `
+                    <div class="video-showcase-card">
+                        <div class="video-box-wrap">${mediaHTML}</div>
+                        <div class="video-card-footer">
+                            <h4>${v.title}</h4>
+                            <span>${v.tag || 'Flacson Exclusive'}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function startHeroSlider() {
+            if (heroSliderTimer) clearInterval(heroSliderTimer);
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('#heroSliderContainer .slide');
+            if (slides.length > 1) {
+                heroSliderTimer = setInterval(() => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add('active');
+                }, 4000);
+            }
+        }
+
+        function calcDiscountPercent(mrp, price) {
+            if (mrp && mrp > price) return Math.round(((mrp - price) / mrp) * 100);
+            return 0;
+        }
+
+        async function triggerSingleWhatsAppOrder(productId) {
+            const product = productsDatabase.find(p => p.id === productId);
+            if (!product) return;
+
+            const mainImg = (product.images && product.images[0]) || "";
+            const photoLine = mainImg.startsWith("http")
+                ? `Product Photo: ${mainImg}`
+                : `Product Code: #FLC-${product.id}`;
+
+            const orderId = "FLC" + String(Date.now()).slice(-5);
+            if (currentUserPhone && currentUserPhone !== "google_user") {
+                ordersDatabase.unshift({
+                    id: orderId,
+                    phone: currentUserPhone,
+                    items: `${product.name} (x1)`,
+                    amount: product.price,
+                    status: "Pending",
+                    trackingLink: "",
+                    date: new Date().toLocaleDateString('en-IN')
+                });
+                await dbSet('orders', ordersDatabase);
+            }
+
+            const msg = `Hello Flacson Store! I want to order:\n\n` +
+                        `*Order ID:* ${orderId}\n` +
+                        `*Product:* ${product.name}\n` +
+                        `*Category:* ${product.category}\n` +
+                        `*Price:* ₹${product.price}\n` +
+                        `${photoLine}\n\n` +
+                        `Please confirm availability.`;
+
+            window.open(`https://wa.me/${getActiveWhatsAppNumber()}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function renderProducts(productsList) {
+            const grid = document.getElementById('dynamic-product-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (productsList.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; font-size: 18px; padding: 40px;">No products found.</p>';
+                return;
+            }
+
+            productsList.forEach(product => {
+                const disc = calcDiscountPercent(product.mrp, product.price);
+                const badgeText = product.badge || (disc > 0 ? `${disc}% OFF` : '');
+                const badgeHTML = badgeText ? `<span class="product-badge">${badgeText}</span>` : '';
+                const videoTagHTML = product.video ? `<span class="video-tag"><i class="fa-solid fa-play"></i> Video</span>` : '';
+                const mainThumb = (product.images && product.images.length > 0) ? product.images[0] : 'https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Flacson';
+
+                const priceHTML = disc > 0
+                    ? `₹${product.price} <span class="mrp-strike">₹${product.mrp}</span> <span class="discount-pill">${disc}% OFF</span>`
+                    : `₹${product.price}`;
+
+                grid.innerHTML += `
+                    <div class="product-card">
+                        ${badgeHTML}
+                        ${videoTagHTML}
+                        <div class="product-image" onclick="openProductDetails(${product.id})">
+                            <img src="${mainThumb}" alt="${product.name}">
+                        </div>
+                        <h3 class="product-title" onclick="openProductDetails(${product.id})">${product.name}</h3>
+                        <div class="rating-stars">${(product.rating || '⭐⭐⭐⭐⭐').split(' ')[0]}</div>
+                        <div class="product-price">${priceHTML}</div>
+                        <div class="card-actions">
+                            <button class="cart-add-btn" title="Add to Cart" onclick="addToCart(${product.id})">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                            <button class="wa-btn" style="flex:1;" onclick="triggerSingleWhatsAppOrder(${product.id})">
+                                <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Buy Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            currentDisplayData = productsDatabase.filter(p =>
+                p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
+            );
+            document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active'));
+            applySort();
+        }
+
+        function filterProducts(categoryName, skipClearSearch = false) {
+            activeCategoryFilter = categoryName;
+            if (!skipClearSearch) document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText === categoryName || (categoryName === 'All' && btn.innerText === 'All Products')) {
+                    btn.classList.add('active');
+                }
+            });
+            currentDisplayData = categoryName === 'All'
+                ? [...productsDatabase]
+                : productsDatabase.filter(p => p.category === categoryName);
+            applySort();
+        }
+
+        function applySort() {
+            const sortVal = document.getElementById('sortSelect').value;
+            let sortedData = [...currentDisplayData];
+            if (sortVal === 'lowToHigh') sortedData.sort((a, b) => a.price - b.price);
+            else if (sortVal === 'highToLow') sortedData.sort((a, b) => b.price - a.price);
+            renderProducts(sortedData);
+        }
+
+        // CART
+        function addToCart(id) {
+            const product = productsDatabase.find(p => p.id === id);
+            if (!product) return;
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) existingItem.qty += 1;
+            else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+            updateCartUI();
+            alert(`${product.name} added to cart!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            localStorage.setItem('flacsonCart', JSON.stringify(cart));
+            document.getElementById('cart-count').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            const cartList = document.getElementById('cartItemsList');
+            cartList.innerHTML = '';
+            let totalAmount = 0;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<p style="text-align:center; padding: 20px; color:#7E6B9B;">Your cart is empty.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.qty;
+                    totalAmount += itemTotal;
+                    cartList.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <span>₹${item.price} x ${item.qty}</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:15px;">
+                                <span class="cart-item-price">₹${itemTotal}</span>
+                                <button class="remove-btn" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('cartTotalDisplay').innerText = `₹${totalAmount}`;
+        }
+
+        function openCartModal() { document.getElementById('cartModal').style.display = 'block'; }
+
+        async function checkoutOnWhatsApp() {
+            if (cart.length === 0) { alert("Please add items to your cart first."); return; }
+            const orderId = "FLC" + String(Date.now()).slice(-5);
+            let message = `Hello Flacson Store! Wholesale Order (*ID: ${orderId}*):\n\n`;
+            let grandTotal = 0;
+            let summaryArr = [];
+
+            cart.forEach((item, index) => {
+                const prod = productsDatabase.find(p => p.id === item.id);
+                const imgUrl = (prod && prod.images && prod.images[0] && prod.images[0].startsWith('http')) ? `\n   Photo: ${prod.images[0]}` : '';
+                message += `${index + 1}. ${item.name} (#FLC-${item.id}) - ${item.qty} x ₹${item.price}${imgUrl}\n`;
+                summaryArr.push(`${item.name} x${item.qty}`);
+                grandTotal += (item.price * item.qty);
+            });
+
+            if (currentUserPhone && currentUserPhone !== "google_user") {
+                ordersDatabase.unshift({
+                    id: orderId,
+                    phone: currentUserPhone,
+                    items: summaryArr.join(', '),
+                    amount: grandTotal,
+                    status: "Pending",
+                    trackingLink: "",
+                    date: new Date().toLocaleDateString('en-IN')
+                });
+                await dbSet('orders', ordersDatabase);
+            }
+
+            message += `\n*Total Order Value: ₹${grandTotal}*\n\nPlease confirm my order.`;
+            window.open(`https://wa.me/${getActiveWhatsAppNumber()}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // ORDERS
+        function openOrdersModal() {
+            const input = document.getElementById('trackPhoneInput');
+            if (currentUserPhone && currentUserPhone !== "google_user") {
+                input.value = currentUserPhone;
+            }
+            document.getElementById('ordersModal').style.display = 'block';
+            renderCustomerOrders();
+        }
+
+        function renderCustomerOrders() {
+            const phone = document.getElementById('trackPhoneInput').value.trim();
+            const box = document.getElementById('customerOrdersList');
+            box.innerHTML = '';
+
+            if (!phone) {
+                box.innerHTML = '<p style="text-align:center; padding:20px; color:#7E6B9B;">Apna 10-digit mobile number daal kar Track par click karein.</p>';
+                return;
+            }
+
+            const myOrders = ordersDatabase.filter(o => o.phone === phone);
+            if (myOrders.length === 0) {
+                box.innerHTML = '<p style="text-align:center; padding:20px; color:#7E6B9B;">Is number par abhi koi order nahi mila.</p>';
+                return;
+            }
+
+            myOrders.forEach(ord => {
+                const trackBtn = ord.trackingLink
+                    ? `<a href="${ord.trackingLink}" target="_blank" class="track-parcel-btn"><i class="fa-solid fa-location-crosshairs"></i> Track Your Parcel</a>`
+                    : `<p style="font-size:12px; color:#7E6B9B; margin-top:8px;"><i class="fa-regular fa-clock"></i> Tracking link dispatch ke baad yahan update hoga.</p>`;
+
+                box.innerHTML += `
+                    <div class="order-track-card">
+                        <div class="order-track-header">
+                            <strong>Order #${ord.id}</strong>
+                            <span class="order-status-badge status-${ord.status}">${ord.status}</span>
+                        </div>
+                        <p style="font-size:14px; color:#2E1065; margin-bottom:4px;">${ord.items}</p>
+                        <p style="font-size:13px; color:#7E6B9B;">Amount: <strong>₹${ord.amount}</strong> • Date: ${ord.date || ''}</p>
+                        ${trackBtn}
+                    </div>
+                `;
+            });
+        }
+
+        // PRODUCT POPUP
+        function openProductDetails(id) {
+            const product = productsDatabase.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modalTitle').innerText = product.name;
+            const disc = calcDiscountPercent(product.mrp, product.price);
+            document.getElementById('modalPrice').innerHTML = disc > 0
+                ? `₹${product.price} <span class="mrp-strike">₹${product.mrp}</span> <span class="discount-pill">${disc}% OFF</span>`
+                : `₹${product.price}`;
+            document.getElementById('modalMaterial').innerText = product.material || 'Imitation Alloy';
+            document.getElementById('modalPlating').innerText = product.plating || 'Standard';
+            document.getElementById('modalCategory').innerText = product.category;
+            document.getElementById('modalRating').innerText = product.rating || '⭐⭐⭐⭐⭐';
+
+            const thumbContainer = document.getElementById('modalThumbnails');
+            thumbContainer.innerHTML = '';
+
+            const mediaItems = [];
+            if (product.video) mediaItems.push({ type: 'video', src: product.video });
+            (product.images || []).forEach(img => { if (img) mediaItems.push({ type: 'image', src: img }); });
+            if (mediaItems.length === 0) mediaItems.push({ type: 'image', src: 'https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Flacson' });
+
+            mediaItems.forEach((item, idx) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'thumb-wrap' + (idx === 0 ? ' active' : '');
+                wrap.innerHTML = item.type === 'video'
+                    ? `<div class="thumb-video-icon"><i class="fa-solid fa-play-circle"></i><span>Video</span></div>`
+                    : `<img src="${item.src}">`;
+                wrap.onclick = () => {
+                    document.querySelectorAll('.thumb-wrap').forEach(t => t.classList.remove('active'));
+                    wrap.classList.add('active');
+                    showModalMainMedia(item);
+                };
+                thumbContainer.appendChild(wrap);
+            });
+
+            showModalMainMedia(mediaItems[0]);
+
+            document.getElementById('modalAddCartBtn').onclick = () => { addToCart(product.id); closeModal('productModal'); };
+            document.getElementById('modalBuyNowBtn').onclick = () => triggerSingleWhatsAppOrder(product.id);
+
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function showModalMainMedia(item) {
+            const box = document.getElementById('modalMainMediaBox');
+            const hint = document.getElementById('modalZoomHint');
+            if (item.type === 'video') {
+                box.innerHTML = `<video src="${item.src}" controls autoplay muted loop playsinline></video>`;
+                hint.innerHTML = `<i class="fa-solid fa-video"></i> Short Product Video`;
+            } else {
+                box.innerHTML = `<img id="modalActivePhoto" src="${item.src}" onclick="openZoom('${item.src}')">`;
+                hint.innerHTML = `<i class="fa-solid fa-magnifying-glass-plus"></i> Tap photo to zoom`;
+            }
+        }
+
+        function openZoom(src) {
+            document.getElementById('zoomedImg').src = src;
+            document.getElementById('zoomModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            if (modalId === 'productModal') document.getElementById('modalMainMediaBox').innerHTML = '';
+        }
+
+        // ADMIN FUNCTIONS
+        function openAdminTab(tabId, btn) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function renderAdminAll() {
+            populateAdminCategorySelect();
+            renderAdminProductsList();
+            renderAdminOrdersList();
+            renderAdminHomeVideosList();
+            renderAdminCategoriesList();
+            renderAdminHeroTab();
+            renderAdminAdsTab();
+            renderAdminStoreInfoTab();
+        }
+
+        function renderAdminStoreInfoTab() {
+            document.getElementById('adminAboutTitle').value = storeInfo.aboutTitle || "About Us";
+            document.getElementById('adminAboutText').value = storeInfo.aboutText || "";
+            document.getElementById('adminContactPhone').value = storeInfo.phone || "9875672872";
+            document.getElementById('adminContactEmail').value = storeInfo.email || "";
+            document.getElementById('adminContactAddress').value = storeInfo.address || "";
+            document.getElementById('adminPolicyText').value = storeInfo.policy || "";
+        }
+
+        async function saveStoreInfoFromAdmin() {
+            const phone = document.getElementById('adminContactPhone').value.trim().replace(/\D/g, '');
+            if (phone.length !== 10) {
+                alert("Valid 10-digit Phone / WhatsApp number daalein.");
+                return;
+            }
+            storeInfo = {
+                aboutTitle: document.getElementById('adminAboutTitle').value.trim() || "About Us",
+                aboutText: document.getElementById('adminAboutText').value.trim() || DEFAULT_STORE_INFO.aboutText,
+                phone: phone,
+                email: document.getElementById('adminContactEmail').value.trim() || "contact@flacson.com",
+                address: document.getElementById('adminContactAddress').value.trim() || "Shibpur, Howrah, West Bengal",
+                policy: document.getElementById('adminPolicyText').value.trim() || DEFAULT_STORE_INFO.policy
+            };
+            await dbSet('storeInfo', storeInfo);
+            alert("About Us, Contact & Return Policy updated!");
+        }
+
+        function populateAdminCategorySelect() {
+            const sel = document.getElementById('adminProdCategory');
+            sel.innerHTML = '';
+            categoriesList.forEach(cat => sel.innerHTML += `<option value="${cat}">${cat}</option>`);
+        }
+
+        function updateDiscountPreview() {
+            const mrp = parseFloat(document.getElementById('adminProdMrp').value);
+            const price = parseFloat(document.getElementById('adminProdPrice').value);
+            const box = document.getElementById('discountLivePreview');
+            const disc = calcDiscountPercent(mrp, price);
+            if (disc > 0) {
+                box.style.display = 'block';
+                box.innerText = `Customer ko ${disc}% OFF dikhega (₹${mrp} -> ₹${price})`;
+            } else box.style.display = 'none';
+        }
+
+        function handleFileUpload(input, slotKey) {
+            const file = input.files[0];
+            if (!file) return;
+            if (slotKey === 'video' && file.size > 20 * 1024 * 1024) {
+                alert("Short video 20MB se chota rakhein.");
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                tempMedia[slotKey] = e.target.result;
+                updateMediaSlotPreview(slotKey, e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateMediaSlotPreview(slotKey, dataUrl) {
+            const map = {
+                video: { box: 'previewVideoBox', btn: 'clearVideoBtn', empty: 'No Video' },
+                img0: { box: 'previewImg0Box', btn: 'clearImg0Btn', empty: 'Photo 1' },
+                img1: { box: 'previewImg1Box', btn: 'clearImg1Btn', empty: 'Photo 2' },
+                img2: { box: 'previewImg2Box', btn: 'clearImg2Btn', empty: 'Photo 3' }
+            };
+            const target = map[slotKey];
+            const box = document.getElementById(target.box);
+            const btn = document.getElementById(target.btn);
+            if (dataUrl) {
+                box.innerHTML = slotKey === 'video' ? `<video src="${dataUrl}" muted playsinline></video>` : `<img src="${dataUrl}">`;
+                btn.style.display = 'block';
+            } else {
+                box.innerHTML = target.empty;
+                btn.style.display = 'none';
+            }
+        }
+
+        function clearMediaSlot(slotKey) {
+            tempMedia[slotKey] = "";
+            const inputMap = { video: 'uploadVideo', img0: 'uploadImg0', img1: 'uploadImg1', img2: 'uploadImg2' };
+            document.getElementById(inputMap[slotKey]).value = '';
+            updateMediaSlotPreview(slotKey, "");
+        }
+
+        async function saveProductFromAdmin() {
+            const name = document.getElementById('adminProdName').value.trim();
+            const category = document.getElementById('adminProdCategory').value;
+            const mrp = parseFloat(document.getElementById('adminProdMrp').value) || 0;
+            const price = parseFloat(document.getElementById('adminProdPrice').value);
+            const material = document.getElementById('adminProdMaterial').value.trim() || "Brass Alloy";
+            const plating = document.getElementById('adminProdPlating').value.trim() || "Standard Finish";
+            const badge = document.getElementById('adminProdBadge').value.trim();
+            const rating = document.getElementById('adminProdRating').value.trim() || "⭐⭐⭐⭐⭐";
+            const editId = document.getElementById('editProductId').value;
+
+            if (!name || isNaN(price) || price <= 0) { alert("Product Name aur valid Selling Price daalna zaroori hai."); return; }
+            const imagesArr = [tempMedia.img0, tempMedia.img1, tempMedia.img2].filter(Boolean);
+            if (imagesArr.length === 0 && !tempMedia.video) { alert("Kam se kam 1 Main Photo ya Short Video upload karein."); return; }
+
+            const productObj = {
+                id: editId ? Number(editId) : Date.now(),
+                name, category, mrp, price, material, plating, badge, rating,
+                video: tempMedia.video || "",
+                images: imagesArr.length > 0 ? imagesArr : ["https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Video+Product"]
+            };
+
+            if (editId) {
+                const idx = productsDatabase.findIndex(p => p.id === Number(editId));
+                if (idx > -1) productsDatabase[idx] = productObj;
+            } else productsDatabase.unshift(productObj);
+
+            if (await dbSet('products', productsDatabase)) {
+                resetProductForm();
+                renderAdminProductsList();
+                alert(editId ? "Product updated!" : "New product published!");
+            }
+        }
+
+        function editProductInAdmin(id) {
+            const p = productsDatabase.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('productFormTitle').innerText = "Edit Product";
+            document.getElementById('saveProductBtn').innerHTML = '<i class="fa-solid fa-check-circle"></i> Update Product';
+            document.getElementById('cancelEditBtn').style.display = 'block';
+
+            document.getElementById('adminProdName').value = p.name;
+            document.getElementById('adminProdCategory').value = p.category;
+            document.getElementById('adminProdMrp').value = p.mrp || '';
+            document.getElementById('adminProdPrice').value = p.price;
+            document.getElementById('adminProdMaterial').value = p.material || '';
+            document.getElementById('adminProdPlating').value = p.plating || '';
+            document.getElementById('adminProdBadge').value = p.badge || '';
+            document.getElementById('adminProdRating').value = p.rating || '⭐⭐⭐⭐⭐';
+
+            tempMedia = {
+                video: p.video || "",
+                img0: (p.images && p.images[0]) || "",
+                img1: (p.images && p.images[1]) || "",
+                img2: (p.images && p.images[2]) || ""
+            };
+            ['video', 'img0', 'img1', 'img2'].forEach(k => updateMediaSlotPreview(k, tempMedia[k]));
+            updateDiscountPreview();
+            window.scrollTo(0, 0);
+        }
+
+        function resetProductForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productFormTitle').innerText = "Add New Product";
+            document.getElementById('saveProductBtn').innerHTML = '<i class="fa-solid fa-plus-circle"></i> Publish Product';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+            ['adminProdName', 'adminProdMrp', 'adminProdPrice', 'adminProdMaterial', 'adminProdPlating', 'adminProdBadge'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('adminProdRating').value = '⭐⭐⭐⭐⭐ (New)';
+            document.getElementById('discountLivePreview').style.display = 'none';
+            ['video', 'img0', 'img1', 'img2'].forEach(k => clearMediaSlot(k));
+        }
+
+        async function deleteProductFromAdmin(id) {
+            if (!confirm("Is product ko delete karna chahte hain?")) return;
+            productsDatabase = productsDatabase.filter(p => p.id !== id);
+            await dbSet('products', productsDatabase);
+            renderAdminProductsList();
+        }
+
+        function renderAdminProductsList() {
+            const box = document.getElementById('adminProductList');
+            document.getElementById('adminProdCount').innerText = productsDatabase.length;
+            box.innerHTML = '';
+            productsDatabase.forEach(p => {
+                const thumb = (p.images && p.images[0]) || 'https://via.placeholder.com/100/FCE4EC/4C1D95?text=Item';
+                const disc = calcDiscountPercent(p.mrp, p.price);
+                box.innerHTML += `
+                    <div class="admin-list-item">
+                        <div class="admin-item-left">
+                            <img src="${thumb}" class="admin-item-thumb">
+                            <div class="admin-item-meta">
+                                <h4>${p.name}</h4>
+                                <p>${p.category} • <strong>₹${p.price}</strong> ${disc > 0 ? `(${disc}% OFF)` : ''}${p.video ? ' | 🎥 Video' : ''}</p>
+                            </div>
+                        </div>
+                        <div class="admin-item-actions">
+                            <button class="btn-edit" onclick="editProductInAdmin(${p.id})"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-del" onclick="deleteProductFromAdmin(${p.id})"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function addOrderFromAdmin() {
+            const phone = document.getElementById('adminOrdPhone').value.trim();
+            const items = document.getElementById('adminOrdItems').value.trim();
+            const amount = parseFloat(document.getElementById('adminOrdAmount').value) || 0;
+            const status = document.getElementById('adminOrdStatus').value;
+            const trackingLink = document.getElementById('adminOrdTrackLink').value.trim();
+
+            if (phone.length !== 10 || !items) {
+                alert("Customer ka 10-digit mobile number aur Product details daalna zaroori hai.");
+                return;
+            }
+
+            ordersDatabase.unshift({
+                id: "FLC" + String(Date.now()).slice(-5),
+                phone, items, amount, status, trackingLink,
+                date: new Date().toLocaleDateString('en-IN')
+            });
+
+            await dbSet('orders', ordersDatabase);
+            document.getElementById('adminOrdPhone').value = '';
+            document.getElementById('adminOrdItems').value = '';
+            document.getElementById('adminOrdAmount').value = '';
+            document.getElementById('adminOrdTrackLink').value = '';
+            renderAdminOrdersList();
+            alert("Customer order saved!");
+        }
+
+        function renderAdminOrdersList() {
+            const box = document.getElementById('adminOrdersList');
+            document.getElementById('adminOrdersCount').innerText = ordersDatabase.length;
+            box.innerHTML = '';
+
+            if (ordersDatabase.length === 0) {
+                box.innerHTML = '<p style="color:#7E6B9B;">Abhi koi order nahi hai.</p>';
+                return;
+            }
+
+            ordersDatabase.forEach((ord, idx) => {
+                box.innerHTML += `
+                    <div class="admin-list-item" style="flex-direction:column; align-items:stretch;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <div>
+                                <h4>#${ord.id} • +91 ${ord.phone}</h4>
+                                <p>${ord.items} • <strong>₹${ord.amount}</strong> (${ord.date || ''})</p>
+                            </div>
+                            <button class="btn-del" onclick="deleteOrderAdmin(${idx})"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                            <select id="ordStat_${idx}" style="padding:8px; border:1px solid #F5C2D7; border-radius:5px; background:#fff;">
+                                <option value="Pending" ${ord.status==='Pending'?'selected':''}>Pending</option>
+                                <option value="Packed" ${ord.status==='Packed'?'selected':''}>Packed</option>
+                                <option value="Shipped" ${ord.status==='Shipped'?'selected':''}>Shipped</option>
+                                <option value="Delivered" ${ord.status==='Delivered'?'selected':''}>Delivered</option>
+                            </select>
+                            <input type="url" id="ordLink_${idx}" value="${ord.trackingLink || ''}" placeholder="Paste Courier Tracking Link here" style="flex:1; min-width:180px; padding:8px; border:1px solid #F5C2D7; border-radius:5px; background:#fff;">
+                            <button class="btn-save-sm" onclick="updateOrderTracking(${idx})">Save</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function updateOrderTracking(idx) {
+            ordersDatabase[idx].status = document.getElementById(`ordStat_${idx}`).value;
+            ordersDatabase[idx].trackingLink = document.getElementById(`ordLink_${idx}`).value.trim();
+            await dbSet('orders', ordersDatabase);
+            alert("Order status & tracking link updated!");
+        }
+
+        async function deleteOrderAdmin(idx) {
+            if (!confirm("Is order ko delete karein?")) return;
+            ordersDatabase.splice(idx, 1);
+            await dbSet('orders', ordersDatabase);
+            renderAdminOrdersList();
+        }
+
+        function handleHomeVideoSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            if (file.size > 20 * 1024 * 1024) {
+                alert("Video 20MB se chota rakhein.");
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => { tempHomeVideoSrc = e.target.result; };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveHomeVideoFromAdmin() {
+            const title = document.getElementById('adminHomeVidTitle').value.trim();
+            const tag = document.getElementById('adminHomeVidTag').value.trim() || "New Launch";
+            if (!title || !tempHomeVideoSrc) {
+                alert("Video Title aur Video file dono select karein.");
+                return;
+            }
+            if (homeVideosList.every(v => !v.src)) homeVideosList = [];
+            homeVideosList.unshift({ id: Date.now(), title, tag, src: tempHomeVideoSrc });
+            if (await dbSet('homeVideos', homeVideosList)) {
+                document.getElementById('adminHomeVidTitle').value = '';
+                document.getElementById('adminHomeVidTag').value = '';
+                document.getElementById('uploadHomeVideo').value = '';
+                tempHomeVideoSrc = "";
+                renderAdminHomeVideosList();
+                alert("Home page video added!");
+            }
+        }
+
+        function renderAdminHomeVideosList() {
+            const box = document.getElementById('adminHomeVideosList');
+            document.getElementById('adminHomeVidCount').innerText = homeVideosList.length;
+            box.innerHTML = '';
+            homeVideosList.forEach((v, idx) => {
+                box.innerHTML += `
+                    <div class="admin-list-item">
+                        <div class="admin-item-left">
+                            <div class="admin-item-meta">
+                                <h4>${v.title}</h4>
+                                <p>${v.tag} • ${v.src ? '🎥 Video Ready' : 'Placeholder'}</p>
+                            </div>
+                        </div>
+                        <button class="btn-del" onclick="deleteHomeVideoAdmin(${idx})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        async function deleteHomeVideoAdmin(idx) {
+            if (!confirm("Is video ko hatayein?")) return;
+            homeVideosList.splice(idx, 1);
+            await dbSet('homeVideos', homeVideosList);
+            renderAdminHomeVideosList();
+        }
+
+        function renderAdminCategoriesList() {
+            const box = document.getElementById('adminCategoryList');
+            box.innerHTML = '';
+            categoriesList.forEach((cat, idx) => {
+                box.innerHTML += `<div class="admin-list-item"><strong>${cat}</strong><button class="btn-del" onclick="deleteCategoryFromAdmin(${idx})"><i class="fa-solid fa-trash"></i></button></div>`;
+            });
+        }
+
+        async function addCategoryFromAdmin() {
+            const input = document.getElementById('newCategoryInput');
+            const val = input.value.trim();
+            if (!val || categoriesList.includes(val)) return;
+            categoriesList.push(val);
+            await dbSet('categories', categoriesList);
+            input.value = '';
+            renderAdminCategoriesList();
+            populateAdminCategorySelect();
+        }
+
+        async function deleteCategoryFromAdmin(idx) {
+            if (!confirm("Is category ko delete karein?")) return;
+            categoriesList.splice(idx, 1);
+            await dbSet('categories', categoriesList);
+            renderAdminCategoriesList();
+            populateAdminCategorySelect();
+        }
+
+        function renderAdminHeroTab() {
+            document.getElementById('adminHeroHeadline').value = heroConfig.headline;
+            const box = document.getElementById('adminHeroList');
+            box.innerHTML = '';
+            heroConfig.slides.forEach((src, idx) => {
+                box.innerHTML += `
+                    <div class="admin-list-item">
+                        <div class="admin-item-left">
+                            <img src="${src}" class="admin-item-thumb" style="width:90px;">
+                            <div class="admin-item-meta"><h4>Banner Slide #${idx + 1}</h4></div>
+                        </div>
+                        <button class="btn-del" onclick="deleteHeroSlide(${idx})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        async function saveHeroHeadline() {
+            heroConfig.headline = document.getElementById('adminHeroHeadline').value;
+            await dbSet('hero', heroConfig);
+            alert("Hero headline updated!");
+        }
+
+        function addHeroBannerFromAdmin(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async e => {
+                heroConfig.slides.push(e.target.result);
+                await dbSet('hero', heroConfig);
+                input.value = '';
+                renderAdminHeroTab();
+                alert("Hero banner slide added!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function deleteHeroSlide(idx) {
+            if (heroConfig.slides.length <= 1) { alert("Kam se kam 1 banner slide rakhna zaroori hai."); return; }
+            heroConfig.slides.splice(idx, 1);
+            await dbSet('hero', heroConfig);
+            renderAdminHeroTab();
+        }
+
+        function renderAdminAdsTab() {
+            document.getElementById('adminAnnouncementInput').value = announcementText;
+            document.getElementById('adminAdEnabled').value = String(adConfig.enabled);
+            document.getElementById('adminAdLink').value = adConfig.link || '';
+            tempAdImage = adConfig.image || '';
+            document.getElementById('adminAdPreview').innerHTML = tempAdImage
+                ? `<img src="${tempAdImage}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`
+                : '';
+        }
+
+        async function saveAnnouncementText() {
+            announcementText = document.getElementById('adminAnnouncementInput').value.trim() || DEFAULT_ANNOUNCEMENT;
+            await dbSet('announcement', announcementText);
+            alert("Top Announcement Bar updated!");
+        }
+
+        function handleAdImageUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                tempAdImage = e.target.result;
+                document.getElementById('adminAdPreview').innerHTML = `<img src="${tempAdImage}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveAdSettings() {
+            adConfig.enabled = document.getElementById('adminAdEnabled').value === 'true';
+            adConfig.link = document.getElementById('adminAdLink').value.trim();
+            if (tempAdImage) adConfig.image = tempAdImage;
+            await dbSet('ad', adConfig);
+            alert("Advertisement settings saved!");
+        }
+
+        window.onload = initAppData;
+    </script>
+</body>
+</html>
