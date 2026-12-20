@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flacson Store - Premium Imitation Jewellery</title>
+    <meta name="description" content="Flacson Store - Direct manufacturer imitation jewellery, oxidized sets, bridal collections, and wholesale jewellery-making raw materials.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,14 +30,7 @@
         /* TOP ANNOUNCEMENT BAR */
         .announcement-bar { background: linear-gradient(90deg, var(--violet-deep), var(--violet-main)); color: var(--white); padding: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0.8px; }
 
-        /* SPLASH & LOGIN (PASSWORD + GOOGLE) */
-        #intro-page { min-height: 100vh; width: 100vw; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 20px; transition: opacity 0.4s ease; position: fixed; top: 0; left: 0; background: linear-gradient(160deg, var(--white) 0%, var(--light-pink) 60%, #EDE9FE 100%); z-index: 9999; overflow-y: auto; }
-        .intro-container { text-align: center; width: 100%; max-width: 400px; position: relative; padding: 15px 0; }
-        .brand-name { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; letter-spacing: 2px; color: var(--violet-deep); transition: transform 0.8s ease-in-out; }
-        .login-section { width: 100%; margin-top: 25px; opacity: 0; visibility: hidden; transform: translateY(30px); transition: all 0.8s ease-in-out; }
-        .show-login .brand-name { transform: translateY(-10px); }
-        .show-login .login-section { opacity: 1; visibility: visible; transform: translateY(0); }
-        
+        /* AUTH POPUP CARD STYLES (USED INSIDE authModal) */
         .auth-tabs { display: flex; background-color: var(--white); border: 1px solid var(--pink-border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
         .auth-tab { flex: 1; padding: 11px; border: none; background: transparent; color: var(--violet-muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
         .auth-tab.active { background-color: var(--violet-main); color: var(--white); }
@@ -64,7 +58,7 @@
         .app-btn:hover { background-color: var(--violet-main); color: var(--white); }
 
         /* HEADER & DROPDOWN */
-        #main-store { display: none; opacity: 0; transition: opacity 0.5s ease-in; }
+        #main-store { display: block; opacity: 1; transition: opacity 0.4s ease-in; }
         header { background-color: var(--white); text-align: center; padding: 22px 15px 18px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(109,40,217,0.08); border-bottom: 1px solid var(--pink-soft); }
         .logo { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; letter-spacing: 2px; margin-bottom: 15px; color: var(--violet-deep); }
         nav ul { list-style: none; display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -81,7 +75,8 @@
         .cart-nav-icon { background-color: var(--violet-main); color: var(--white) !important; padding: 9px 14px; border-radius: 30px; display: flex; align-items: center; gap: 7px; font-size: 14px !important; }
         #cart-count { background-color: #EC4899; color: white; border-radius: 50%; padding: 2px 7px; font-size: 13px; font-weight: bold; }
         .orders-nav-icon { background-color: var(--light-pink); color: var(--violet-deep) !important; border: 1px solid var(--violet-main); padding: 8px 14px; border-radius: 30px; display: flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 600 !important; }
-        .logout-nav-icon { background-color: #FCE7F3; color: #BE185D !important; border: 1px solid #F472B6; padding: 8px 14px; border-radius: 30px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 600 !important; }
+        .login-nav-icon { background-color: var(--violet-deep); color: var(--white) !important; padding: 8px 15px; border-radius: 30px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 600 !important; }
+        .logout-nav-icon { background-color: #FCE7F3; color: #BE185D !important; border: 1px solid #F472B6; padding: 8px 14px; border-radius: 30px; display: none; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 600 !important; }
         .admin-switch-btn { background-color: #DB2777; color: #FFF !important; padding: 9px 14px; border-radius: 30px; display: none; align-items: center; gap: 6px; font-size: 14px !important; }
 
         /* HERO SLIDER */
@@ -193,6 +188,7 @@
         /* MODALS */
         .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(46,16,101,0.55); backdrop-filter: blur(5px); }
         .modal-content { background-color: var(--white); margin: 4% auto; padding: 30px; border-radius: 14px; width: 92%; max-width: 900px; position: relative; animation: slideIn 0.3s ease-out; max-height: 92vh; overflow-y: auto; border: 1px solid var(--pink-border); }
+        .auth-modal-content { max-width: 430px; text-align: center; }
         @keyframes slideIn { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .close-modal { position: absolute; right: 20px; top: 15px; font-size: 30px; font-weight: bold; color: var(--violet-deep); cursor: pointer; z-index: 5; }
         
@@ -319,64 +315,13 @@
             .hero-text h1 { font-size: 26px; }
             .floating-wa { bottom: 15px; right: 15px; width: 50px; height: 50px; font-size: 30px; }
             .logo { font-size: 30px; }
-            .brand-name { font-size: 30px; }
             .videos-section h2 { font-size: 30px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. SPLASH SCREEN & PASSWORD / GOOGLE LOGIN -->
-    <div id="intro-page">
-        <div class="intro-container" id="introContainer">
-            <h1 class="brand-name">FLACSON STORE</h1>
-            
-            <div class="login-section">
-                <div class="auth-tabs">
-                    <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Login</button>
-                    <button type="button" class="auth-tab" id="tabSignupBtn" onclick="switchAuthMode('signup')">Sign Up</button>
-                </div>
-
-                <div class="input-group">
-                    <label>Mobile Number</label>
-                    <div class="phone-wrapper">
-                        <span class="country-code">+91</span>
-                        <input type="tel" id="mobileInput" class="mobile-input" placeholder="Enter 10-digit Mobile Number" maxlength="10">
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label>Password</label>
-                    <div class="phone-wrapper">
-                        <input type="password" id="passwordInput" class="mobile-input" placeholder="Enter Password">
-                    </div>
-                </div>
-
-                <div class="input-group" id="confirmPasswordGroup" style="display: none;">
-                    <label>Confirm Password</label>
-                    <div class="phone-wrapper">
-                        <input type="password" id="confirmPasswordInput" class="mobile-input" placeholder="Re-enter Password">
-                    </div>
-                </div>
-
-                <button class="continue-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">Login</button>
-
-                <div class="divider">OR</div>
-
-                <button type="button" class="google-btn" onclick="signInWithGoogle()">
-                    <i class="fa-brands fa-google"></i> Continue with Google
-                </button>
-
-                <div class="divider">OR USE APP</div>
-                <div class="app-options">
-                    <button class="app-btn" type="button" onclick="alert('Android app coming soon on Play Store.')"><i class="fa-brands fa-android"></i> Android</button>
-                    <button class="app-btn" type="button" onclick="alert('iOS app coming soon on App Store.')"><i class="fa-brands fa-apple"></i> Apple</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. ADMIN DASHBOARD PANEL -->
+    <!-- 1. ADMIN DASHBOARD PANEL -->
     <div id="admin-panel">
         <div class="admin-header">
             <h2><i class="fa-solid fa-crown"></i> Flacson Admin</h2>
@@ -702,7 +647,7 @@
         </div>
     </div>
 
-    <!-- 3. MAIN CUSTOMER STORE -->
+    <!-- 2. MAIN CUSTOMER STORE (DIRECT HOMEPAGE) -->
     <div id="main-store">
         <div class="announcement-bar">
             <marquee behavior="scroll" direction="left" scrollamount="6" id="announcementMarquee">
@@ -730,6 +675,11 @@
                     <li>
                         <a href="javascript:void(0)" onclick="openCartModal()" class="cart-nav-icon">
                             <i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" id="headerLoginBtn" onclick="openAuthModal('login')" class="login-nav-icon">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
                         </a>
                     </li>
                     <li>
@@ -878,6 +828,56 @@
         </a>
     </div>
 
+    <!-- LOGIN / SIGN-UP POPUP MODAL (ORDER GATE & HEADER) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal-content">
+            <span class="close-modal" onclick="closeModal('authModal')">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; color: var(--violet-deep); margin-bottom: 6px;">FLACSON STORE</h2>
+            <p id="authModalSubtitle" style="font-size: 13px; color: var(--violet-muted); margin-bottom: 18px;">Login ya Sign Up karein</p>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Login</button>
+                <button type="button" class="auth-tab" id="tabSignupBtn" onclick="switchAuthMode('signup')">Sign Up</button>
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <div class="phone-wrapper">
+                    <span class="country-code">+91</span>
+                    <input type="tel" id="mobileInput" class="mobile-input" placeholder="Enter 10-digit Mobile Number" maxlength="10">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="phone-wrapper">
+                    <input type="password" id="passwordInput" class="mobile-input" placeholder="Enter Password">
+                </div>
+            </div>
+
+            <div class="input-group" id="confirmPasswordGroup" style="display: none;">
+                <label>Confirm Password</label>
+                <div class="phone-wrapper">
+                    <input type="password" id="confirmPasswordInput" class="mobile-input" placeholder="Re-enter Password">
+                </div>
+            </div>
+
+            <button class="continue-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">Login</button>
+
+            <div class="divider">OR</div>
+
+            <button type="button" class="google-btn" onclick="signInWithGoogle()">
+                <i class="fa-brands fa-google"></i> Continue with Google
+            </button>
+
+            <div class="divider">OR USE APP</div>
+            <div class="app-options">
+                <button class="app-btn" type="button" onclick="alert('Android app coming soon on Play Store.')"><i class="fa-brands fa-android"></i> Android</button>
+                <button class="app-btn" type="button" onclick="alert('iOS app coming soon on App Store.')"><i class="fa-brands fa-apple"></i> Apple</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODALS -->
     <div id="productModal" class="modal">
         <div class="modal-content">
@@ -964,6 +964,7 @@
         let currentUserPhone = "";
         let currentUserEmail = "";
         let authMode = "login";
+        let pendingOrderAction = null; // { type: 'single', productId } | { type: 'checkout' } | null
         let heroSliderTimer = null;
         let selectedReviewRating = 5;
 
@@ -1090,6 +1091,21 @@
             return /^https?:\/\//i.test(String(url || '').trim());
         }
 
+        function isUserLoggedIn() {
+            return Boolean(currentUserPhone || currentUserEmail);
+        }
+
+        function updateHeaderAuthButtons() {
+            const loggedIn = isUserLoggedIn();
+            const loginBtn = document.getElementById('headerLoginBtn');
+            const logoutBtn = document.getElementById('headerLogoutBtn');
+            const adminBtn = document.getElementById('headerAdminBtn');
+
+            if (loginBtn) loginBtn.style.display = loggedIn ? 'none' : 'inline-flex';
+            if (logoutBtn) logoutBtn.style.display = loggedIn ? 'inline-flex' : 'none';
+            if (adminBtn) adminBtn.style.display = (currentUserPhone === ADMIN_PHONE) ? 'inline-flex' : 'none';
+        }
+
         // INDEXEDDB
         const DB_NAME = "FlacsonStoreDB";
         const STORE_NAME = "storeData";
@@ -1150,6 +1166,7 @@
             renderAllStoreElements();
             updateCartUI();
             restoreSession();
+            updateHeaderAuthButtons();
         }
 
         // CUSTOMER REVIEWS & RATING
@@ -1301,7 +1318,16 @@
             }).join('');
         }
 
-        // SESSION PERSISTENCE & AUTH
+        // SESSION PERSISTENCE & POPUP AUTH
+        function openAuthModal(mode = 'login', reasonText = '') {
+            switchAuthMode(mode);
+            const sub = document.getElementById('authModalSubtitle');
+            if (sub) {
+                sub.innerText = reasonText || (mode === 'signup' ? 'Naya account banayein' : 'Login ya Sign Up karein');
+            }
+            document.getElementById('authModal').style.display = 'block';
+        }
+
         function saveSession(sessionObj) {
             localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
         }
@@ -1314,24 +1340,17 @@
                 if (!session || !session.type) return;
 
                 if (session.type === "phone" && /^\d{10}$/.test(session.phone || "")) {
-                    completeLogin(session.phone, { persist: false, openAdminOnReload: session.phone === ADMIN_PHONE });
+                    completeLogin(session.phone, { persist: false, openAdminOnReload: false, resumePending: false });
                 } else if (session.type === "google" && session.email) {
                     currentUserPhone = "google_user";
                     currentUserEmail = session.email;
                     isAdminLoggedIn = false;
-                    document.getElementById('intro-page').style.display = 'none';
-                    document.getElementById('headerAdminBtn').style.display = 'none';
-                    switchToStoreView();
+                    updateHeaderAuthButtons();
                 }
             } catch {
                 localStorage.removeItem(SESSION_KEY);
             }
         }
-
-        setTimeout(() => {
-            const intro = document.getElementById('introContainer');
-            if (intro) intro.classList.add('show-login');
-        }, 1600);
 
         function switchAuthMode(mode) {
             authMode = mode;
@@ -1341,26 +1360,42 @@
             document.getElementById('authSubmitBtn').innerText = mode === 'signup' ? 'Create Account' : 'Login';
         }
 
+        async function runPendingOrderAction() {
+            const action = pendingOrderAction;
+            pendingOrderAction = null;
+            if (!action) return;
+
+            if (action.type === 'single' && action.productId) {
+                closeModal('productModal');
+                await triggerSingleWhatsAppOrder(action.productId, { skipAuthCheck: true });
+            } else if (action.type === 'checkout') {
+                closeModal('cartModal');
+                await checkoutOnWhatsApp({ skipAuthCheck: true });
+            }
+        }
+
         function completeLogin(phone, options = {}) {
-            const { persist = true, openAdminOnReload = true } = options;
+            const { persist = true, openAdminOnReload = false, resumePending = true } = options;
             currentUserPhone = phone;
             currentUserEmail = "";
             if (persist) {
                 saveSession({ type: "phone", phone });
             }
-            document.getElementById('intro-page').style.display = 'none';
+            closeModal('authModal');
+            updateHeaderAuthButtons();
+
             if (phone === ADMIN_PHONE) {
                 isAdminLoggedIn = true;
-                document.getElementById('headerAdminBtn').style.display = 'flex';
                 if (openAdminOnReload) {
                     openAdminDashboard();
-                } else {
-                    switchToStoreView();
+                    return;
                 }
             } else {
                 isAdminLoggedIn = false;
-                document.getElementById('headerAdminBtn').style.display = 'none';
-                switchToStoreView();
+            }
+
+            if (resumePending && pendingOrderAction) {
+                runPendingOrderAction();
             }
         }
 
@@ -1405,12 +1440,18 @@
             currentUserPhone = "google_user";
             currentUserEmail = cleanEmail;
             isAdminLoggedIn = false;
-            document.getElementById('intro-page').style.display = 'none';
-            document.getElementById('headerAdminBtn').style.display = 'none';
-            switchToStoreView();
+            closeModal('authModal');
+            updateHeaderAuthButtons();
+            if (pendingOrderAction) {
+                runPendingOrderAction();
+            }
         }
 
         function openAdminDashboard() {
+            if (!isUserLoggedIn()) {
+                openAuthModal('login', 'Admin dashboard ke liye login karein');
+                return;
+            }
             if (currentUserPhone !== ADMIN_PHONE) {
                 alert("Admin access sirf authorized admin account ke liye hai.");
                 return;
@@ -1428,6 +1469,7 @@
             store.style.display = 'block';
             setTimeout(() => { store.style.opacity = '1'; }, 50);
             renderAllStoreElements();
+            updateHeaderAuthButtons();
             window.scrollTo(0, 0);
         }
 
@@ -1435,15 +1477,15 @@
             isAdminLoggedIn = false;
             currentUserPhone = "";
             currentUserEmail = "";
+            pendingOrderAction = null;
             localStorage.removeItem(SESSION_KEY);
             document.getElementById('admin-panel').style.display = 'none';
-            document.getElementById('main-store').style.display = 'none';
-            document.getElementById('headerAdminBtn').style.display = 'none';
-            document.getElementById('intro-page').style.display = 'flex';
+            document.getElementById('main-store').style.display = 'block';
             document.getElementById('mobileInput').value = '';
             document.getElementById('passwordInput').value = '';
             document.getElementById('confirmPasswordInput').value = '';
             switchAuthMode('login');
+            updateHeaderAuthButtons();
         }
 
         window.onclick = function(e) {
@@ -1537,7 +1579,13 @@
             return 0;
         }
 
-        async function triggerSingleWhatsAppOrder(productId) {
+        async function triggerSingleWhatsAppOrder(productId, options = {}) {
+            if (!options.skipAuthCheck && !isUserLoggedIn()) {
+                pendingOrderAction = { type: 'single', productId };
+                openAuthModal('login', 'Order karne ke liye pehle Login ya Sign Up karein');
+                return;
+            }
+
             const product = productsDatabase.find(p => p.id === productId);
             if (!product) return;
 
@@ -1696,8 +1744,14 @@
 
         function openCartModal() { document.getElementById('cartModal').style.display = 'block'; }
 
-        async function checkoutOnWhatsApp() {
+        async function checkoutOnWhatsApp(options = {}) {
             if (cart.length === 0) { alert("Please add items to your cart first."); return; }
+            if (!options.skipAuthCheck && !isUserLoggedIn()) {
+                pendingOrderAction = { type: 'checkout' };
+                openAuthModal('login', 'Checkout karne ke liye pehle Login ya Sign Up karein');
+                return;
+            }
+
             const orderId = "FLC" + String(Date.now()).slice(-5);
             let message = `Hello Flacson Store! Wholesale Order (*ID: ${orderId}*):\n\n`;
             let grandTotal = 0;
