@@ -964,7 +964,7 @@
         let currentUserPhone = "";
         let currentUserEmail = "";
         let authMode = "login";
-        let pendingOrderAction = null; // { type: 'single', productId } | { type: 'checkout' } | null
+        let pendingOrderAction = null;
         let heroSliderTimer = null;
         let selectedReviewRating = 5;
 
@@ -1105,6 +1105,7 @@
             if (logoutBtn) logoutBtn.style.display = loggedIn ? 'inline-flex' : 'none';
             if (adminBtn) adminBtn.style.display = (currentUserPhone === ADMIN_PHONE) ? 'inline-flex' : 'none';
         }
+        window.updateHeaderAuthButtons = updateHeaderAuthButtons;
 
         // INDEXEDDB
         const DB_NAME = "FlacsonStoreDB";
@@ -1158,6 +1159,17 @@
             adConfig = (await dbGet('ad')) || JSON.parse(JSON.stringify(DEFAULT_AD));
             storeInfo = (await dbGet('storeInfo')) || JSON.parse(JSON.stringify(DEFAULT_STORE_INFO));
             announcementText = (await dbGet('announcement')) || DEFAULT_ANNOUNCEMENT;
+
+            if (window.flacsonFirebase) {
+                try {
+                    const cloudStoreInfo = await window.flacsonFirebase.loadStoreDoc('storeInfo');
+                    if (cloudStoreInfo) storeInfo = { ...DEFAULT_STORE_INFO, ...cloudStoreInfo };
+                    const cloudAnnouncement = await window.flacsonFirebase.loadStoreDoc('announcement');
+                    if (cloudAnnouncement) announcementText = cloudAnnouncement;
+                    const cloudOrders = await window.flacsonFirebase.listOrdersFromCloud();
+                    if (Array.isArray(cloudOrders) && cloudOrders.length) ordersDatabase = cloudOrders;
+                } catch {}
+            }
 
             currentDisplayData = [...productsDatabase];
             initStarPicker();
@@ -1344,6 +1356,8 @@
                 } else if (session.type === "google" && session.email) {
                     currentUserPhone = "google_user";
                     currentUserEmail = session.email;
+                    window.currentUserPhone = currentUserPhone;
+                    window.currentUserEmail = currentUserEmail;
                     isAdminLoggedIn = false;
                     updateHeaderAuthButtons();
                 }
@@ -1378,6 +1392,8 @@
             const { persist = true, openAdminOnReload = false, resumePending = true } = options;
             currentUserPhone = phone;
             currentUserEmail = "";
+            window.currentUserPhone = currentUserPhone;
+            window.currentUserEmail = currentUserEmail;
             if (persist) {
                 saveSession({ type: "phone", phone });
             }
@@ -1399,7 +1415,7 @@
             }
         }
 
-        function handleAuthSubmit() {
+        async function handleAuthSubmit() {
             const phone = document.getElementById('mobileInput').value.trim();
             const pass = document.getElementById('passwordInput').value;
             const confirmPass = document.getElementById('confirmPasswordInput').value;
@@ -1407,10 +1423,24 @@
             if (!/^\d{10}$/.test(phone)) { alert("Please enter a valid 10-digit mobile number."); return; }
             if (pass.length < 4) { alert("Password kam se kam 4 characters ka hona chahiye."); return; }
 
-            const users = JSON.parse(localStorage.getItem('flacsonUsers') || '{}');
-
             if (authMode === 'signup') {
                 if (pass !== confirmPass) { alert("Password aur Confirm Password match nahi kar rahe."); return; }
+            }
+
+            if (window.flacsonFirebase) {
+                try {
+                    if (authMode === 'signup') {
+                        await window.flacsonFirebase.signupWithPhonePassword(phone, pass);
+                    } else {
+                        await window.flacsonFirebase.loginWithPhonePassword(phone, pass);
+                    }
+                    completeLogin(phone);
+                    return;
+                } catch {}
+            }
+
+            const users = JSON.parse(localStorage.getItem('flacsonUsers') || '{}');
+            if (authMode === 'signup') {
                 users[phone] = pass;
                 localStorage.setItem('flacsonUsers', JSON.stringify(users));
                 completeLogin(phone);
@@ -1427,7 +1457,27 @@
             }
         }
 
-        function signInWithGoogle() {
+        async function signInWithGoogle() {
+            if (window.flacsonFirebase) {
+                try {
+                    const user = await window.flacsonFirebase.loginWithGoogle();
+                    const email = (user && user.email) ? user.email.toLowerCase() : "";
+                    if (email) {
+                        localStorage.setItem('flacsonGoogleUser', email);
+                        saveSession({ type: "google", email });
+                        currentUserPhone = "google_user";
+                        currentUserEmail = email;
+                        window.currentUserPhone = currentUserPhone;
+                        window.currentUserEmail = currentUserEmail;
+                        isAdminLoggedIn = false;
+                        closeModal('authModal');
+                        updateHeaderAuthButtons();
+                        if (pendingOrderAction) runPendingOrderAction();
+                        return;
+                    }
+                } catch {}
+            }
+
             const email = prompt("Sign in with Google\nEnter your Gmail address:", localStorage.getItem('flacsonGoogleUser') || "");
             if (!email) return;
             const cleanEmail = email.trim().toLowerCase();
@@ -1439,6 +1489,8 @@
             saveSession({ type: "google", email: cleanEmail });
             currentUserPhone = "google_user";
             currentUserEmail = cleanEmail;
+            window.currentUserPhone = currentUserPhone;
+            window.currentUserEmail = currentUserEmail;
             isAdminLoggedIn = false;
             closeModal('authModal');
             updateHeaderAuthButtons();
@@ -1473,10 +1525,15 @@
             window.scrollTo(0, 0);
         }
 
-        function logoutAdmin() {
+        async function logoutAdmin() {
+            if (window.flacsonFirebase) {
+                try { await window.flacsonFirebase.logout(); } catch {}
+            }
             isAdminLoggedIn = false;
             currentUserPhone = "";
             currentUserEmail = "";
+            window.currentUserPhone = "";
+            window.currentUserEmail = "";
             pendingOrderAction = null;
             localStorage.removeItem(SESSION_KEY);
             document.getElementById('admin-panel').style.display = 'none';
@@ -1595,17 +1652,22 @@
                 : `Product Code: #FLC-${product.id}`;
 
             const orderId = "FLC" + String(Date.now()).slice(-5);
+            const orderRecord = {
+                id: orderId,
+                phone: currentUserPhone || "google_user",
+                items: `${product.name} (x1)`,
+                amount: product.price,
+                status: "Pending",
+                trackingLink: "",
+                date: new Date().toLocaleDateString('en-IN')
+            };
+
             if (currentUserPhone && currentUserPhone !== "google_user") {
-                ordersDatabase.unshift({
-                    id: orderId,
-                    phone: currentUserPhone,
-                    items: `${product.name} (x1)`,
-                    amount: product.price,
-                    status: "Pending",
-                    trackingLink: "",
-                    date: new Date().toLocaleDateString('en-IN')
-                });
+                ordersDatabase.unshift(orderRecord);
                 await dbSet('orders', ordersDatabase);
+            }
+            if (window.flacsonFirebase) {
+                try { await window.flacsonFirebase.addOrderToCloud(orderRecord); } catch {}
             }
 
             const msg = `Hello Flacson Store! I want to order:\n\n` +
@@ -1765,17 +1827,22 @@
                 grandTotal += (item.price * item.qty);
             });
 
+            const orderRecord = {
+                id: orderId,
+                phone: currentUserPhone || "google_user",
+                items: summaryArr.join(', '),
+                amount: grandTotal,
+                status: "Pending",
+                trackingLink: "",
+                date: new Date().toLocaleDateString('en-IN')
+            };
+
             if (currentUserPhone && currentUserPhone !== "google_user") {
-                ordersDatabase.unshift({
-                    id: orderId,
-                    phone: currentUserPhone,
-                    items: summaryArr.join(', '),
-                    amount: grandTotal,
-                    status: "Pending",
-                    trackingLink: "",
-                    date: new Date().toLocaleDateString('en-IN')
-                });
+                ordersDatabase.unshift(orderRecord);
                 await dbSet('orders', ordersDatabase);
+            }
+            if (window.flacsonFirebase) {
+                try { await window.flacsonFirebase.addOrderToCloud(orderRecord); } catch {}
             }
 
             message += `\n*Total Order Value: ₹${grandTotal}*\n\nPlease confirm my order.`;
@@ -1938,6 +2005,9 @@
                 policy: document.getElementById('adminPolicyText').value.trim() || DEFAULT_STORE_INFO.policy
             };
             await dbSet('storeInfo', storeInfo);
+            if (window.flacsonFirebase) {
+                try { await window.flacsonFirebase.saveStoreDoc('storeInfo', storeInfo); } catch {}
+            }
             alert("About Us, Contact & Return Policy updated!");
         }
 
@@ -2117,13 +2187,17 @@
                 return;
             }
 
-            ordersDatabase.unshift({
+            const newOrder = {
                 id: "FLC" + String(Date.now()).slice(-5),
                 phone, items, amount, status, trackingLink,
                 date: new Date().toLocaleDateString('en-IN')
-            });
+            };
 
+            ordersDatabase.unshift(newOrder);
             await dbSet('orders', ordersDatabase);
+            if (window.flacsonFirebase) {
+                try { await window.flacsonFirebase.addOrderToCloud(newOrder); } catch {}
+            }
             document.getElementById('adminOrdPhone').value = '';
             document.getElementById('adminOrdItems').value = '';
             document.getElementById('adminOrdAmount').value = '';
@@ -2323,6 +2397,9 @@
         async function saveAnnouncementText() {
             announcementText = document.getElementById('adminAnnouncementInput').value.trim() || DEFAULT_ANNOUNCEMENT;
             await dbSet('announcement', announcementText);
+            if (window.flacsonFirebase) {
+                try { await window.flacsonFirebase.saveStoreDoc('announcement', announcementText); } catch {}
+            }
             alert("Top Announcement Bar updated!");
         }
 
@@ -2346,6 +2423,110 @@
         }
 
         window.onload = initAppData;
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            collection,
+            getDocs,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD8_OsK_Ittzohws1Sn1zWbTo_VIbCpBjg",
+            authDomain: "flacson-store.firebaseapp.com",
+            projectId: "flacson-store",
+            storageBucket: "flacson-store.firebasestorage.app",
+            messagingSenderId: "1034266834653",
+            appId: "1:1034266834653:web:13c9b37da61505667f0d34"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        function phoneToAuthEmail(phone) {
+            return `${String(phone).replace(/\D/g, "")}@flacson.local`;
+        }
+
+        window.flacsonFirebase = {
+            auth,
+            db,
+
+            async loginWithPhonePassword(phone, password) {
+                const cred = await signInWithEmailAndPassword(auth, phoneToAuthEmail(phone), password);
+                return cred.user;
+            },
+
+            async signupWithPhonePassword(phone, password) {
+                const cred = await createUserWithEmailAndPassword(auth, phoneToAuthEmail(phone), password);
+                await setDoc(doc(db, "users", cred.user.uid), {
+                    phone,
+                    createdAt: serverTimestamp()
+                }, { merge: true });
+                return cred.user;
+            },
+
+            async loginWithGoogle() {
+                const result = await signInWithPopup(auth, googleProvider);
+                return result.user;
+            },
+
+            async logout() {
+                await signOut(auth);
+            },
+
+            async saveStoreDoc(docName, payload) {
+                await setDoc(doc(db, "storeConfig", docName), {
+                    data: payload,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+            },
+
+            async loadStoreDoc(docName) {
+                const snap = await getDoc(doc(db, "storeConfig", docName));
+                return snap.exists() ? snap.data().data : null;
+            },
+
+            async addOrderToCloud(orderObj) {
+                const ref = await addDoc(collection(db, "orders"), {
+                    ...orderObj,
+                    createdAt: serverTimestamp()
+                });
+                return ref.id;
+            },
+
+            async listOrdersFromCloud() {
+                const snap = await getDocs(collection(db, "orders"));
+                return snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user && user.email && !user.email.endsWith("@flacson.local")) {
+                window.currentUserEmail = user.email;
+                if (!window.currentUserPhone) window.currentUserPhone = "google_user";
+                if (typeof window.updateHeaderAuthButtons === "function") {
+                    window.updateHeaderAuthButtons();
+                }
+            }
+        });
     </script>
 </body>
 </html>
