@@ -385,8 +385,19 @@
 
                     <div id="discountLivePreview" class="discount-live-preview"></div>
 
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Main Photo URL (Recommended for Cross-Device Sync)</label>
+                            <input type="url" id="adminProdImgUrl" placeholder="https://.../product.jpg" oninput="handleMediaUrlInput('img0', this.value)">
+                        </div>
+                        <div class="form-field">
+                            <label>Short Video URL (Optional, HTTPS)</label>
+                            <input type="url" id="adminProdVideoUrl" placeholder="https://.../video.mp4" oninput="handleMediaUrlInput('video', this.value)">
+                        </div>
+                    </div>
+
                     <label style="font-size: 13px; font-weight: 600; color: var(--violet-deep); display:block; margin-top:10px;">
-                        Product Media (Slot 1: Short Video, Slots 2-4: Photos)
+                        Product Media (Local Preview/Cache via Gallery, or HTTPS URL above for Cloud Sync)
                     </label>
                     <div class="media-slots-grid">
                         <div class="media-slot video-slot">
@@ -455,7 +466,7 @@
                         </div>
                     </div>
                     <div class="form-field" style="margin-bottom: 15px;">
-                        <label>Courier Tracking Link (DTDC / Delhivery / India Post / BlueDart)</label>
+                        <label>Courier Tracking Link (Shiprocket / DTDC / Delhivery / India Post / BlueDart)</label>
                         <input type="url" id="adminOrdTrackLink" placeholder="https://www.delhivery.com/track/package/...">
                     </div>
                     <button class="admin-submit-btn" onclick="addOrderFromAdmin()">
@@ -483,8 +494,12 @@
                             <input type="text" id="adminHomeVidTag" placeholder="e.g. Wholesale ₹1299">
                         </div>
                     </div>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Video URL (Recommended for Cross-Device Sync)</label>
+                        <input type="url" id="adminHomeVidUrl" placeholder="https://.../reel.mp4">
+                    </div>
                     <div class="form-field" style="margin-bottom: 15px;">
-                        <label>Upload Short Video (Max 20MB)</label>
+                        <label>Or Upload Short Video (Local cache only; max 20MB)</label>
                         <input type="file" id="uploadHomeVideo" accept="video/*" onchange="handleHomeVideoSelect(this)">
                     </div>
                     <button class="admin-submit-btn" onclick="saveHomeVideoFromAdmin()">
@@ -524,7 +539,14 @@
                 <div class="admin-card">
                     <h3>Hero Slider Images</h3>
                     <div class="form-field" style="margin-bottom: 12px;">
-                        <label>Upload New Banner Image (from Gallery)</label>
+                        <label>Add Banner Slide via HTTPS URL (Recommended for Cloud Sync)</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="url" id="adminHeroUrlInput" placeholder="https://.../hero.jpg" style="flex:1; padding:11px; border:1px solid var(--pink-border); border-radius:8px;">
+                            <button type="button" class="admin-submit-btn" style="width:auto;" onclick="addHeroBannerUrlFromAdmin()">Add URL</button>
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Or Upload New Banner Image (from Gallery)</label>
                         <input type="file" id="uploadHeroImg" accept="image/*" onchange="addHeroBannerFromAdmin(this)">
                     </div>
                     <div id="adminHeroList"></div>
@@ -557,8 +579,12 @@
                             <input type="url" id="adminAdLink" placeholder="https://company-website.com">
                         </div>
                     </div>
+                    <div class="form-field" style="margin-bottom: 12px;">
+                        <label>Ad Banner Image URL (Recommended for Cloud Sync)</label>
+                        <input type="url" id="adminAdImageUrl" placeholder="https://.../ad-banner.jpg" oninput="handleAdUrlInput(this.value)">
+                    </div>
                     <div class="form-field" style="margin-bottom: 15px;">
-                        <label>Upload Ad Banner Image</label>
+                        <label>Or Upload Ad Banner Image</label>
                         <input type="file" id="uploadAdImg" accept="image/*" onchange="handleAdImageUpload(this)">
                     </div>
                     <div id="adminAdPreview" style="margin-bottom: 15px;"></div>
@@ -717,7 +743,7 @@
 
         <div class="ad-banner-container" id="adSectionWrapper">
             <span class="ad-label">- Advertisement -</span>
-            <a href="https://example-advertiser.com" target="_blank" id="ad-link">
+            <a href="https://example-advertiser.com" target="_blank" rel="noopener noreferrer" id="ad-link">
                 <img src="https://via.placeholder.com/1000x120/FCE4EC/4C1D95?text=Your+Advertisement+Banner+Here" alt="Advertisement" class="ad-banner" id="ad-image">
             </a>
         </div>
@@ -762,23 +788,7 @@
                 </form>
             </div>
 
-            <div class="review-grid" id="dynamicReviewsGrid">
-                <div class="review-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <p>"Amazing quality for wholesale. The oxidized necklaces are exactly as shown. Highly recommended for resellers!"</p>
-                    <div class="review-author">- Priya Sharma</div>
-                </div>
-                <div class="review-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <p>"Best place to buy raw materials. The brass wire quality is perfect for my handmade jewellery business."</p>
-                    <div class="review-author">- Anjali Crafts</div>
-                </div>
-                <div class="review-card">
-                    <div class="stars">⭐⭐⭐⭐</div>
-                    <p>"Very transparent return policy and excellent customer support on WhatsApp. Will buy again."</p>
-                    <div class="review-author">- Neha Gupta</div>
-                </div>
-            </div>
+            <div class="review-grid" id="dynamicReviewsGrid"></div>
         </section>
 
         <section class="faq-section">
@@ -819,11 +829,11 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Flacson Store. All Rights Reserved.</p>
+                <p>&copy; 2027 Flacson Store. All Rights Reserved.</p>
             </div>
         </footer>
 
-        <a id="floatingWaBtn" href="https://wa.me/919875672872?text=Hello%20Flacson%20Store!%20I%20have%20an%20enquiry." class="floating-wa" target="_blank" title="Chat with us on WhatsApp">
+        <a id="floatingWaBtn" href="https://wa.me/919875672872?text=Hello%20Flacson%20Store!%20I%20have%20an%20enquiry." class="floating-wa" target="_blank" rel="noopener noreferrer" title="Chat with us on WhatsApp">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
@@ -1014,9 +1024,9 @@
         ];
 
         const DEFAULT_HOME_VIDEOS = [
-            { id: 1, title: "New Bridal Collection", tag: "Upload from Admin > Videos", src: "" },
-            { id: 2, title: "Oxidized Wholesale Lot", tag: "Upload from Admin > Videos", src: "" },
-            { id: 3, title: "Raw Materials Showcase", tag: "Upload from Admin > Videos", src: "" }
+            { id: 1, title: "New Bridal Collection", tag: "Add Video URL in Admin", src: "" },
+            { id: 2, title: "Oxidized Wholesale Lot", tag: "Add Video URL in Admin", src: "" },
+            { id: 3, title: "Raw Materials Showcase", tag: "Add Video URL in Admin", src: "" }
         ];
 
         const DEFAULT_HERO = {
@@ -1070,7 +1080,7 @@
         let announcementText = DEFAULT_ANNOUNCEMENT;
         let currentDisplayData = [];
         let activeCategoryFilter = "All";
-        let cart = JSON.parse(localStorage.getItem('flacsonCart')) || [];
+        let cart = JSON.parse(localStorage.getItem('flacsonCart') || '[]');
 
         let tempMedia = { video: "", img0: "", img1: "", img2: "" };
         let tempHomeVideoSrc = "";
@@ -1107,7 +1117,7 @@
         }
         window.updateHeaderAuthButtons = updateHeaderAuthButtons;
 
-        // INDEXEDDB
+        // INDEXEDDB (LOCAL PREVIEW / OFFLINE CACHE)
         const DB_NAME = "FlacsonStoreDB";
         const STORE_NAME = "storeData";
 
@@ -1144,17 +1154,30 @@
                     tx.oncomplete = () => resolve(true);
                     tx.onerror = e => reject(e.target.error);
                 });
-            } catch {
-                alert("Storage error: Video/Image file bohot badi ho sakti hai.");
+            } catch (err) {
+                console.warn("IndexedDB write failed:", err);
+                alert("Local storage error: Media file bohot badi ho sakti hai.");
                 return false;
             }
         }
 
-        async function syncToCloud(docName, payload) {
-            if (!window.flacsonFirebase || typeof window.flacsonFirebase.saveStoreDoc !== 'function') return false;
+        async function syncToCloud(docName, payload, options = {}) {
+            const { silent = false } = options;
+            if (!window.flacsonFirebase || typeof window.flacsonFirebase.saveStoreDoc !== 'function') {
+                if (!silent) console.warn("Firebase helper not ready yet for:", docName);
+                return false;
+            }
             try {
-                return await window.flacsonFirebase.saveStoreDoc(docName, payload);
-            } catch {
+                const ok = await window.flacsonFirebase.saveStoreDoc(docName, payload);
+                if (!ok && !silent) {
+                    alert(`"${docName}" Firestore me sync nahi ho saka: document 1 MB limit ya gallery base64 media ki wajah se block hua. Cloud sync ke liye HTTPS image/video URL use karein.`);
+                }
+                return ok;
+            } catch (err) {
+                console.error(`Firestore sync error (${docName}):`, err);
+                if (!silent) {
+                    alert(`"${docName}" cloud sync failed: ${err && err.message ? err.message : "check Firestore rules/network"}`);
+                }
                 return false;
             }
         }
@@ -1171,7 +1194,11 @@
 
             if (window.flacsonFirebase) {
                 try {
-                    const [cloudProducts, cloudCategories, cloudVideos, cloudHero, cloudAd, cloudStoreInfo, cloudAnnouncement, cloudOrders] = await Promise.all([
+                    const [
+                        cloudProducts, cloudCategories, cloudVideos, cloudHero,
+                        cloudAd, cloudStoreInfo, cloudAnnouncement, cloudReviews,
+                        cloudSocial, cloudOrders
+                    ] = await Promise.all([
                         window.flacsonFirebase.loadStoreDoc('products'),
                         window.flacsonFirebase.loadStoreDoc('categories'),
                         window.flacsonFirebase.loadStoreDoc('homeVideos'),
@@ -1179,17 +1206,28 @@
                         window.flacsonFirebase.loadStoreDoc('ad'),
                         window.flacsonFirebase.loadStoreDoc('storeInfo'),
                         window.flacsonFirebase.loadStoreDoc('announcement'),
+                        window.flacsonFirebase.loadStoreDoc('reviews'),
+                        window.flacsonFirebase.loadStoreDoc('socialLinks'),
                         window.flacsonFirebase.listOrdersFromCloud()
                     ]);
+
                     if (Array.isArray(cloudProducts) && cloudProducts.length) productsDatabase = cloudProducts;
                     if (Array.isArray(cloudCategories) && cloudCategories.length) categoriesList = cloudCategories;
                     if (Array.isArray(cloudVideos) && cloudVideos.length) homeVideosList = cloudVideos;
                     if (cloudHero && Array.isArray(cloudHero.slides)) heroConfig = { ...DEFAULT_HERO, ...cloudHero };
                     if (cloudAd) adConfig = { ...DEFAULT_AD, ...cloudAd };
                     if (cloudStoreInfo) storeInfo = { ...DEFAULT_STORE_INFO, ...cloudStoreInfo };
-                    if (cloudAnnouncement) announcementText = cloudAnnouncement;
-                    if (Array.isArray(cloudOrders) && cloudOrders.length) ordersDatabase = cloudOrders;
-                } catch {}
+                    if (cloudAnnouncement) announcementText = String(cloudAnnouncement);
+                    if (Array.isArray(cloudReviews) && cloudReviews.length) {
+                        localStorage.setItem(REVIEWS_KEY, JSON.stringify(cloudReviews));
+                    }
+                    if (cloudSocial && typeof cloudSocial === 'object') {
+                        localStorage.setItem(SOCIAL_KEY, JSON.stringify({ ...DEFAULT_SOCIAL_LINKS, ...cloudSocial }));
+                    }
+                    if (Array.isArray(cloudOrders)) ordersDatabase = cloudOrders;
+                } catch (err) {
+                    console.warn("Initial Firestore load warning:", err);
+                }
             }
 
             currentDisplayData = [...productsDatabase];
@@ -1229,21 +1267,25 @@
             paint();
         }
 
-        function submitCustomerReview(e) {
+        async function submitCustomerReview(e) {
             e.preventDefault();
             const author = document.getElementById('reviewAuthorInput').value.trim();
             const text = document.getElementById('reviewTextInput').value.trim();
             if (!author || !text) return;
 
             const reviews = getCustomerReviews();
-            reviews.unshift({ rating: selectedReviewRating, text, author });
+            reviews.unshift({ rating: selectedReviewRating, text, author, createdAt: Date.now() });
             localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
 
             document.getElementById('customerReviewForm').reset();
             selectedReviewRating = 5;
             initStarPicker();
             renderCustomerReviews();
-            alert("Thank you! Aapka rating aur review save ho gaya hai.");
+
+            const synced = await syncToCloud('reviews', reviews);
+            alert(synced
+                ? "Thank you! Aapka review sab devices par live sync ho gaya hai."
+                : "Review save hua, lekin cloud sync nahi ho saka. Console/Firestore rules check karein.");
         }
 
         function renderCustomerReviews() {
@@ -1300,7 +1342,7 @@
             document.getElementById('adminSocOtherImg').value = links.otherImg || '';
         }
 
-        function saveSocialLinksFromAdmin(e) {
+        async function saveSocialLinksFromAdmin(e) {
             e.preventDefault();
             if (currentUserPhone !== ADMIN_PHONE) {
                 alert("Sirf authorized admin social links update kar sakta hai.");
@@ -1317,7 +1359,8 @@
             };
             localStorage.setItem(SOCIAL_KEY, JSON.stringify(next));
             renderSocialShowcase();
-            alert("Social media links updated!");
+            const synced = await syncToCloud('socialLinks', next);
+            alert(synced ? "Social media links live sync ho gaye!" : "Saved locally; cloud sync check karein.");
         }
 
         function renderSocialShowcase() {
@@ -1444,8 +1487,9 @@
             if (!/^\d{10}$/.test(phone)) { alert("Please enter a valid 10-digit mobile number."); return; }
             if (pass.length < 4) { alert("Password kam se kam 4 characters ka hona chahiye."); return; }
 
-            if (authMode === 'signup') {
-                if (pass !== confirmPass) { alert("Password aur Confirm Password match nahi kar rahe."); return; }
+            if (authMode === 'signup' && pass !== confirmPass) {
+                alert("Password aur Confirm Password match nahi kar rahe.");
+                return;
             }
 
             if (window.flacsonFirebase) {
@@ -1457,7 +1501,9 @@
                     }
                     completeLogin(phone);
                     return;
-                } catch {}
+                } catch (err) {
+                    console.warn("Firebase Auth fallback:", err && err.message ? err.message : err);
+                }
             }
 
             const users = JSON.parse(localStorage.getItem('flacsonUsers') || '{}');
@@ -1496,7 +1542,9 @@
                         if (pendingOrderAction) runPendingOrderAction();
                         return;
                     }
-                } catch {}
+                } catch (err) {
+                    console.warn("Google login fallback:", err && err.message ? err.message : err);
+                }
             }
 
             const email = prompt("Sign in with Google\nEnter your Gmail address:", localStorage.getItem('flacsonGoogleUser') || "");
@@ -1515,9 +1563,7 @@
             isAdminLoggedIn = false;
             closeModal('authModal');
             updateHeaderAuthButtons();
-            if (pendingOrderAction) {
-                runPendingOrderAction();
-            }
+            if (pendingOrderAction) runPendingOrderAction();
         }
 
         function openAdminDashboard() {
@@ -1575,11 +1621,11 @@
         function renderAllStoreElements() {
             document.getElementById('announcementMarquee').innerText = announcementText;
 
-            document.getElementById('heroHeadlineDisplay').innerHTML = (heroConfig.headline || DEFAULT_HERO.headline).replace(/\n/g, '<br>');
+            document.getElementById('heroHeadlineDisplay').innerHTML = escapeHtml(heroConfig.headline || DEFAULT_HERO.headline).replace(/\n/g, '<br>');
             const sliderBox = document.getElementById('heroSliderContainer');
             sliderBox.innerHTML = '';
             (heroConfig.slides || DEFAULT_HERO.slides).forEach((src, i) => {
-                sliderBox.innerHTML += `<img src="${src}" class="slide ${i === 0 ? 'active' : ''}">`;
+                sliderBox.innerHTML += `<img src="${escapeHtml(src)}" class="slide ${i === 0 ? 'active' : ''}">`;
             });
             startHeroSlider();
 
@@ -1597,7 +1643,7 @@
             const adWrap = document.getElementById('adSectionWrapper');
             if (adConfig.enabled) {
                 adWrap.style.display = 'block';
-                document.getElementById('ad-link').href = adConfig.link || '#';
+                document.getElementById('ad-link').href = isSafeHttpUrl(adConfig.link) ? adConfig.link : '#';
                 document.getElementById('ad-image').src = adConfig.image || DEFAULT_AD.image;
             } else {
                 adWrap.style.display = 'none';
@@ -1606,14 +1652,16 @@
             const drop = document.getElementById('headerCatDropdown');
             drop.innerHTML = '';
             categoriesList.forEach(cat => {
-                drop.innerHTML += `<a href="#shop-page" onclick="filterProducts('${cat.replace(/'/g, "\\'")}')">${cat}</a>`;
+                const safeCat = escapeHtml(cat);
+                drop.innerHTML += `<a href="#shop-page" onclick="filterProducts('${safeCat.replace(/'/g, "\\'")}')">${safeCat}</a>`;
             });
 
             const pillsBox = document.getElementById('filter-buttons');
             pillsBox.innerHTML = `<button class="category-pill ${activeCategoryFilter === 'All' ? 'active' : ''}" onclick="filterProducts('All')">All Products</button>`;
             categoriesList.forEach(cat => {
                 const isAct = activeCategoryFilter === cat ? 'active' : '';
-                pillsBox.innerHTML += `<button class="category-pill ${isAct}" onclick="filterProducts('${cat.replace(/'/g, "\\'")}')">${cat}</button>`;
+                const safeCat = escapeHtml(cat);
+                pillsBox.innerHTML += `<button class="category-pill ${isAct}" onclick="filterProducts('${safeCat.replace(/'/g, "\\'")}')">${safeCat}</button>`;
             });
 
             filterProducts(activeCategoryFilter, true);
@@ -1625,14 +1673,14 @@
             grid.innerHTML = '';
             homeVideosList.forEach(v => {
                 const mediaHTML = v.src
-                    ? `<video src="${v.src}" controls muted playsinline preload="metadata"></video>`
+                    ? `<video src="${escapeHtml(v.src)}" controls muted playsinline preload="metadata"></video>`
                     : `<div class="video-placeholder"><i class="fa-solid fa-clapperboard"></i>No Video Uploaded Yet</div>`;
                 grid.innerHTML += `
                     <div class="video-showcase-card">
                         <div class="video-box-wrap">${mediaHTML}</div>
                         <div class="video-card-footer">
-                            <h4>${v.title}</h4>
-                            <span>${v.tag || 'Flacson Exclusive'}</span>
+                            <h4>${escapeHtml(v.title)}</h4>
+                            <span>${escapeHtml(v.tag || 'Flacson Exclusive')}</span>
                         </div>
                     </div>
                 `;
@@ -1668,7 +1716,7 @@
             if (!product) return;
 
             const mainImg = (product.images && product.images[0]) || "";
-            const photoLine = mainImg.startsWith("http")
+            const photoLine = isSafeHttpUrl(mainImg)
                 ? `Product Photo: ${mainImg}`
                 : `Product Code: #FLC-${product.id}`;
 
@@ -1688,7 +1736,7 @@
                 await dbSet('orders', ordersDatabase);
             }
             if (window.flacsonFirebase) {
-                try { await window.flacsonFirebase.addOrderToCloud(orderRecord); } catch {}
+                try { await window.flacsonFirebase.addOrderToCloud(orderRecord); } catch (err) { console.warn("Order cloud sync failed:", err); }
             }
 
             const msg = `Hello Flacson Store! I want to order:\n\n` +
@@ -1715,7 +1763,7 @@
             productsList.forEach(product => {
                 const disc = calcDiscountPercent(product.mrp, product.price);
                 const badgeText = product.badge || (disc > 0 ? `${disc}% OFF` : '');
-                const badgeHTML = badgeText ? `<span class="product-badge">${badgeText}</span>` : '';
+                const badgeHTML = badgeText ? `<span class="product-badge">${escapeHtml(badgeText)}</span>` : '';
                 const videoTagHTML = product.video ? `<span class="video-tag"><i class="fa-solid fa-play"></i> Video</span>` : '';
                 const mainThumb = (product.images && product.images.length > 0) ? product.images[0] : 'https://via.placeholder.com/600x600/FCE4EC/4C1D95?text=Flacson';
 
@@ -1728,10 +1776,10 @@
                         ${badgeHTML}
                         ${videoTagHTML}
                         <div class="product-image" onclick="openProductDetails(${product.id})">
-                            <img src="${mainThumb}" alt="${product.name}">
+                            <img src="${escapeHtml(mainThumb)}" alt="${escapeHtml(product.name)}">
                         </div>
-                        <h3 class="product-title" onclick="openProductDetails(${product.id})">${product.name}</h3>
-                        <div class="rating-stars">${(product.rating || '⭐⭐⭐⭐⭐').split(' ')[0]}</div>
+                        <h3 class="product-title" onclick="openProductDetails(${product.id})">${escapeHtml(product.name)}</h3>
+                        <div class="rating-stars">${escapeHtml((product.rating || '⭐⭐⭐⭐⭐').split(' ')[0])}</div>
                         <div class="product-price">${priceHTML}</div>
                         <div class="card-actions">
                             <button class="cart-add-btn" title="Add to Cart" onclick="addToCart(${product.id})">
@@ -1811,7 +1859,7 @@
                     cartList.innerHTML += `
                         <div class="cart-item">
                             <div class="cart-item-info">
-                                <h4>${item.name}</h4>
+                                <h4>${escapeHtml(item.name)}</h4>
                                 <span>₹${item.price} x ${item.qty}</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:15px;">
@@ -1842,7 +1890,7 @@
 
             cart.forEach((item, index) => {
                 const prod = productsDatabase.find(p => p.id === item.id);
-                const imgUrl = (prod && prod.images && prod.images[0] && prod.images[0].startsWith('http')) ? `\n   Photo: ${prod.images[0]}` : '';
+                const imgUrl = (prod && prod.images && prod.images[0] && isSafeHttpUrl(prod.images[0])) ? `\n   Photo: ${prod.images[0]}` : '';
                 message += `${index + 1}. ${item.name} (#FLC-${item.id}) - ${item.qty} x ₹${item.price}${imgUrl}\n`;
                 summaryArr.push(`${item.name} x${item.qty}`);
                 grandTotal += (item.price * item.qty);
@@ -1863,7 +1911,7 @@
                 await dbSet('orders', ordersDatabase);
             }
             if (window.flacsonFirebase) {
-                try { await window.flacsonFirebase.addOrderToCloud(orderRecord); } catch {}
+                try { await window.flacsonFirebase.addOrderToCloud(orderRecord); } catch (err) { console.warn("Checkout cloud sync failed:", err); }
             }
 
             message += `\n*Total Order Value: ₹${grandTotal}*\n\nPlease confirm my order.`;
@@ -1897,18 +1945,21 @@
             }
 
             myOrders.forEach(ord => {
-                const trackBtn = ord.trackingLink
-                    ? `<a href="${ord.trackingLink}" target="_blank" class="track-parcel-btn"><i class="fa-solid fa-location-crosshairs"></i> Track Your Parcel</a>`
+                const safeTrack = isSafeHttpUrl(ord.trackingLink) ? escapeHtml(ord.trackingLink) : '';
+                const trackBtn = safeTrack
+                    ? `<a href="${safeTrack}" target="_blank" rel="noopener noreferrer" class="track-parcel-btn"><i class="fa-solid fa-location-crosshairs"></i> Track Your Parcel</a>`
                     : `<p style="font-size:12px; color:#7E6B9B; margin-top:8px;"><i class="fa-regular fa-clock"></i> Tracking link dispatch ke baad yahan update hoga.</p>`;
+
+                const safeStatus = ["Pending", "Packed", "Shipped", "Delivered"].includes(ord.status) ? ord.status : "Pending";
 
                 box.innerHTML += `
                     <div class="order-track-card">
                         <div class="order-track-header">
-                            <strong>Order #${ord.id}</strong>
-                            <span class="order-status-badge status-${ord.status}">${ord.status}</span>
+                            <strong>Order #${escapeHtml(ord.id)}</strong>
+                            <span class="order-status-badge status-${safeStatus}">${escapeHtml(safeStatus)}</span>
                         </div>
-                        <p style="font-size:14px; color:#2E1065; margin-bottom:4px;">${ord.items}</p>
-                        <p style="font-size:13px; color:#7E6B9B;">Amount: <strong>₹${ord.amount}</strong> • Date: ${ord.date || ''}</p>
+                        <p style="font-size:14px; color:#2E1065; margin-bottom:4px;">${escapeHtml(ord.items)}</p>
+                        <p style="font-size:13px; color:#7E6B9B;">Amount: <strong>₹${Number(ord.amount) || 0}</strong> • Date: ${escapeHtml(ord.date || '')}</p>
                         ${trackBtn}
                     </div>
                 `;
@@ -1943,7 +1994,7 @@
                 wrap.className = 'thumb-wrap' + (idx === 0 ? ' active' : '');
                 wrap.innerHTML = item.type === 'video'
                     ? `<div class="thumb-video-icon"><i class="fa-solid fa-play-circle"></i><span>Video</span></div>`
-                    : `<img src="${item.src}">`;
+                    : `<img src="${escapeHtml(item.src)}">`;
                 wrap.onclick = () => {
                     document.querySelectorAll('.thumb-wrap').forEach(t => t.classList.remove('active'));
                     wrap.classList.add('active');
@@ -1964,10 +2015,10 @@
             const box = document.getElementById('modalMainMediaBox');
             const hint = document.getElementById('modalZoomHint');
             if (item.type === 'video') {
-                box.innerHTML = `<video src="${item.src}" controls autoplay muted loop playsinline></video>`;
+                box.innerHTML = `<video src="${escapeHtml(item.src)}" controls autoplay muted loop playsinline></video>`;
                 hint.innerHTML = `<i class="fa-solid fa-video"></i> Short Product Video`;
             } else {
-                box.innerHTML = `<img id="modalActivePhoto" src="${item.src}" onclick="openZoom('${item.src}')">`;
+                box.innerHTML = `<img id="modalActivePhoto" src="${escapeHtml(item.src)}" onclick="openZoom('${escapeHtml(item.src).replace(/'/g, "\\'")}')">`;
                 hint.innerHTML = `<i class="fa-solid fa-magnifying-glass-plus"></i> Tap photo to zoom`;
             }
         }
@@ -2026,15 +2077,15 @@
                 policy: document.getElementById('adminPolicyText').value.trim() || DEFAULT_STORE_INFO.policy
             };
             await dbSet('storeInfo', storeInfo);
-            await syncToCloud('storeInfo', storeInfo);
+            const synced = await syncToCloud('storeInfo', storeInfo);
             renderAllStoreElements();
-            alert("About Us, Contact & Return Policy updated!");
+            alert(synced ? "Store info live sync ho gayi!" : "Saved locally; cloud sync check karein.");
         }
 
         function populateAdminCategorySelect() {
             const sel = document.getElementById('adminProdCategory');
             sel.innerHTML = '';
-            categoriesList.forEach(cat => sel.innerHTML += `<option value="${cat}">${cat}</option>`);
+            categoriesList.forEach(cat => sel.innerHTML += `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`);
         }
 
         function updateDiscountPreview() {
@@ -2046,6 +2097,17 @@
                 box.style.display = 'block';
                 box.innerText = `Customer ko ${disc}% OFF dikhega (₹${mrp} -> ₹${price})`;
             } else box.style.display = 'none';
+        }
+
+        function handleMediaUrlInput(slotKey, rawUrl) {
+            const clean = String(rawUrl || '').trim();
+            if (!clean) {
+                updateMediaSlotPreview(slotKey, tempMedia[slotKey] || "");
+                return;
+            }
+            if (!isSafeHttpUrl(clean)) return;
+            tempMedia[slotKey] = clean;
+            updateMediaSlotPreview(slotKey, clean);
         }
 
         function handleFileUpload(input, slotKey) {
@@ -2075,7 +2137,9 @@
             const box = document.getElementById(target.box);
             const btn = document.getElementById(target.btn);
             if (dataUrl) {
-                box.innerHTML = slotKey === 'video' ? `<video src="${dataUrl}" muted playsinline></video>` : `<img src="${dataUrl}">`;
+                box.innerHTML = slotKey === 'video'
+                    ? `<video src="${escapeHtml(dataUrl)}" muted playsinline></video>`
+                    : `<img src="${escapeHtml(dataUrl)}">`;
                 btn.style.display = 'block';
             } else {
                 box.innerHTML = target.empty;
@@ -2087,6 +2151,8 @@
             tempMedia[slotKey] = "";
             const inputMap = { video: 'uploadVideo', img0: 'uploadImg0', img1: 'uploadImg1', img2: 'uploadImg2' };
             document.getElementById(inputMap[slotKey]).value = '';
+            if (slotKey === 'img0') document.getElementById('adminProdImgUrl').value = '';
+            if (slotKey === 'video') document.getElementById('adminProdVideoUrl').value = '';
             updateMediaSlotPreview(slotKey, "");
         }
 
@@ -2101,9 +2167,14 @@
             const rating = document.getElementById('adminProdRating').value.trim() || "⭐⭐⭐⭐⭐";
             const editId = document.getElementById('editProductId').value;
 
+            const imgUrlInput = document.getElementById('adminProdImgUrl').value.trim();
+            const vidUrlInput = document.getElementById('adminProdVideoUrl').value.trim();
+            if (isSafeHttpUrl(imgUrlInput)) tempMedia.img0 = imgUrlInput;
+            if (isSafeHttpUrl(vidUrlInput)) tempMedia.video = vidUrlInput;
+
             if (!name || isNaN(price) || price <= 0) { alert("Product Name aur valid Selling Price daalna zaroori hai."); return; }
             const imagesArr = [tempMedia.img0, tempMedia.img1, tempMedia.img2].filter(Boolean);
-            if (imagesArr.length === 0 && !tempMedia.video) { alert("Kam se kam 1 Main Photo ya Short Video upload karein."); return; }
+            if (imagesArr.length === 0 && !tempMedia.video) { alert("Kam se kam 1 Main Photo (URL ya upload) ya Short Video daalein."); return; }
 
             const productObj = {
                 id: editId ? Number(editId) : Date.now(),
@@ -2125,7 +2196,7 @@
                     ? [...productsDatabase]
                     : productsDatabase.filter(p => p.category === activeCategoryFilter);
                 applySort();
-                alert((editId ? "Product updated!" : "New product published!") + (synced ? " (Cloud synced)" : " (Saved locally; large photo/video needs URL for cloud sync)"));
+                alert((editId ? "Product updated!" : "New product published!") + (synced ? " (Cloud synced)" : " (Saved locally; HTTPS URL use karein cloud sync ke liye)"));
             }
         }
 
@@ -2152,6 +2223,8 @@
                 img1: (p.images && p.images[1]) || "",
                 img2: (p.images && p.images[2]) || ""
             };
+            document.getElementById('adminProdImgUrl').value = isSafeHttpUrl(tempMedia.img0) ? tempMedia.img0 : '';
+            document.getElementById('adminProdVideoUrl').value = isSafeHttpUrl(tempMedia.video) ? tempMedia.video : '';
             ['video', 'img0', 'img1', 'img2'].forEach(k => updateMediaSlotPreview(k, tempMedia[k]));
             updateDiscountPreview();
             window.scrollTo(0, 0);
@@ -2162,7 +2235,9 @@
             document.getElementById('productFormTitle').innerText = "Add New Product";
             document.getElementById('saveProductBtn').innerHTML = '<i class="fa-solid fa-plus-circle"></i> Publish Product';
             document.getElementById('cancelEditBtn').style.display = 'none';
-            ['adminProdName', 'adminProdMrp', 'adminProdPrice', 'adminProdMaterial', 'adminProdPlating', 'adminProdBadge'].forEach(id => document.getElementById(id).value = '');
+            ['adminProdName', 'adminProdMrp', 'adminProdPrice', 'adminProdMaterial', 'adminProdPlating', 'adminProdBadge', 'adminProdImgUrl', 'adminProdVideoUrl'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
             document.getElementById('adminProdRating').value = '⭐⭐⭐⭐⭐ (New)';
             document.getElementById('discountLivePreview').style.display = 'none';
             ['video', 'img0', 'img1', 'img2'].forEach(k => clearMediaSlot(k));
@@ -2190,10 +2265,10 @@
                 box.innerHTML += `
                     <div class="admin-list-item">
                         <div class="admin-item-left">
-                            <img src="${thumb}" class="admin-item-thumb">
+                            <img src="${escapeHtml(thumb)}" class="admin-item-thumb">
                             <div class="admin-item-meta">
-                                <h4>${p.name}</h4>
-                                <p>${p.category} • <strong>₹${p.price}</strong> ${disc > 0 ? `(${disc}% OFF)` : ''}${p.video ? ' | 🎥 Video' : ''}</p>
+                                <h4>${escapeHtml(p.name)}</h4>
+                                <p>${escapeHtml(p.category)} • <strong>₹${p.price}</strong> ${disc > 0 ? `(${disc}% OFF)` : ''}${p.video ? ' | 🎥 Video' : ''}</p>
                             </div>
                         </div>
                         <div class="admin-item-actions">
@@ -2212,7 +2287,7 @@
             const status = document.getElementById('adminOrdStatus').value;
             const trackingLink = document.getElementById('adminOrdTrackLink').value.trim();
 
-            if (phone.length !== 10 || !items) {
+            if (!/^\d{10}$/.test(phone) || !items) {
                 alert("Customer ka 10-digit mobile number aur Product details daalna zaroori hai.");
                 return;
             }
@@ -2226,7 +2301,7 @@
             ordersDatabase.unshift(newOrder);
             await dbSet('orders', ordersDatabase);
             if (window.flacsonFirebase) {
-                try { await window.flacsonFirebase.addOrderToCloud(newOrder); } catch {}
+                try { await window.flacsonFirebase.addOrderToCloud(newOrder); } catch (err) { console.warn("Order save warning:", err); }
             }
             document.getElementById('adminOrdPhone').value = '';
             document.getElementById('adminOrdItems').value = '';
@@ -2251,8 +2326,8 @@
                     <div class="admin-list-item" style="flex-direction:column; align-items:stretch;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
-                                <h4>#${ord.id} • +91 ${ord.phone}</h4>
-                                <p>${ord.items} • <strong>₹${ord.amount}</strong> (${ord.date || ''})</p>
+                                <h4>#${escapeHtml(ord.id)} • +91 ${escapeHtml(ord.phone)}</h4>
+                                <p>${escapeHtml(ord.items)} • <strong>₹${Number(ord.amount) || 0}</strong> (${escapeHtml(ord.date || '')})</p>
                             </div>
                             <button class="btn-del" onclick="deleteOrderAdmin(${idx})"><i class="fa-solid fa-trash"></i></button>
                         </div>
@@ -2263,7 +2338,7 @@
                                 <option value="Shipped" ${ord.status==='Shipped'?'selected':''}>Shipped</option>
                                 <option value="Delivered" ${ord.status==='Delivered'?'selected':''}>Delivered</option>
                             </select>
-                            <input type="url" id="ordLink_${idx}" value="${ord.trackingLink || ''}" placeholder="Paste Courier Tracking Link here" style="flex:1; min-width:180px; padding:8px; border:1px solid #F5C2D7; border-radius:5px; background:#fff;">
+                            <input type="url" id="ordLink_${idx}" value="${escapeHtml(ord.trackingLink || '')}" placeholder="Paste Courier Tracking Link here" style="flex:1; min-width:180px; padding:8px; border:1px solid #F5C2D7; border-radius:5px; background:#fff;">
                             <button class="btn-save-sm" onclick="updateOrderTracking(${idx})">Save</button>
                         </div>
                     </div>
@@ -2283,7 +2358,7 @@
                         status: ord.status,
                         trackingLink: ord.trackingLink
                     });
-                } catch {}
+                } catch (err) { console.warn("Order update warning:", err); }
             }
             alert("Order status & tracking link updated!");
         }
@@ -2294,7 +2369,7 @@
             ordersDatabase.splice(idx, 1);
             await dbSet('orders', ordersDatabase);
             if (window.flacsonFirebase && target && target.docId && typeof window.flacsonFirebase.deleteOrderFromCloud === 'function') {
-                try { await window.flacsonFirebase.deleteOrderFromCloud(target.docId); } catch {}
+                try { await window.flacsonFirebase.deleteOrderFromCloud(target.docId); } catch (err) { console.warn("Order delete warning:", err); }
             }
             renderAdminOrdersList();
         }
@@ -2315,21 +2390,25 @@
         async function saveHomeVideoFromAdmin() {
             const title = document.getElementById('adminHomeVidTitle').value.trim();
             const tag = document.getElementById('adminHomeVidTag').value.trim() || "New Launch";
-            if (!title || !tempHomeVideoSrc) {
-                alert("Video Title aur Video file dono select karein.");
+            const urlSrc = document.getElementById('adminHomeVidUrl').value.trim();
+            const finalSrc = isSafeHttpUrl(urlSrc) ? urlSrc : tempHomeVideoSrc;
+
+            if (!title || !finalSrc) {
+                alert("Video Title aur Video URL (ya file) dono daalein.");
                 return;
             }
             if (homeVideosList.every(v => !v.src)) homeVideosList = [];
-            homeVideosList.unshift({ id: Date.now(), title, tag, src: tempHomeVideoSrc });
+            homeVideosList.unshift({ id: Date.now(), title, tag, src: finalSrc });
             if (await dbSet('homeVideos', homeVideosList)) {
                 const synced = await syncToCloud('homeVideos', homeVideosList);
                 document.getElementById('adminHomeVidTitle').value = '';
                 document.getElementById('adminHomeVidTag').value = '';
+                document.getElementById('adminHomeVidUrl').value = '';
                 document.getElementById('uploadHomeVideo').value = '';
                 tempHomeVideoSrc = "";
                 renderAdminHomeVideosList();
                 renderHomeVideos();
-                alert("Home page video added!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
+                alert("Home page video added!" + (synced ? " (Cloud synced)" : " (Saved locally; HTTPS URL use karein cloud sync ke liye)"));
             }
         }
 
@@ -2342,8 +2421,8 @@
                     <div class="admin-list-item">
                         <div class="admin-item-left">
                             <div class="admin-item-meta">
-                                <h4>${v.title}</h4>
-                                <p>${v.tag} • ${v.src ? '🎥 Video Ready' : 'Placeholder'}</p>
+                                <h4>${escapeHtml(v.title)}</h4>
+                                <p>${escapeHtml(v.tag)} • ${v.src ? '🎥 Video Ready' : 'Placeholder'}</p>
                             </div>
                         </div>
                         <button class="btn-del" onclick="deleteHomeVideoAdmin(${idx})"><i class="fa-solid fa-trash"></i></button>
@@ -2365,7 +2444,7 @@
             const box = document.getElementById('adminCategoryList');
             box.innerHTML = '';
             categoriesList.forEach((cat, idx) => {
-                box.innerHTML += `<div class="admin-list-item"><strong>${cat}</strong><button class="btn-del" onclick="deleteCategoryFromAdmin(${idx})"><i class="fa-solid fa-trash"></i></button></div>`;
+                box.innerHTML += `<div class="admin-list-item"><strong>${escapeHtml(cat)}</strong><button class="btn-del" onclick="deleteCategoryFromAdmin(${idx})"><i class="fa-solid fa-trash"></i></button></div>`;
             });
         }
 
@@ -2375,11 +2454,12 @@
             if (!val || categoriesList.includes(val)) return;
             categoriesList.push(val);
             await dbSet('categories', categoriesList);
-            await syncToCloud('categories', categoriesList);
+            const synced = await syncToCloud('categories', categoriesList);
             input.value = '';
             renderAdminCategoriesList();
             populateAdminCategorySelect();
             renderAllStoreElements();
+            if (!synced) alert("Category saved locally; cloud sync check karein.");
         }
 
         async function deleteCategoryFromAdmin(idx) {
@@ -2400,7 +2480,7 @@
                 box.innerHTML += `
                     <div class="admin-list-item">
                         <div class="admin-item-left">
-                            <img src="${src}" class="admin-item-thumb" style="width:90px;">
+                            <img src="${escapeHtml(src)}" class="admin-item-thumb" style="width:90px;">
                             <div class="admin-item-meta"><h4>Banner Slide #${idx + 1}</h4></div>
                         </div>
                         <button class="btn-del" onclick="deleteHeroSlide(${idx})"><i class="fa-solid fa-trash"></i></button>
@@ -2412,9 +2492,25 @@
         async function saveHeroHeadline() {
             heroConfig.headline = document.getElementById('adminHeroHeadline').value;
             await dbSet('hero', heroConfig);
-            await syncToCloud('hero', heroConfig);
+            const synced = await syncToCloud('hero', heroConfig);
             renderAllStoreElements();
-            alert("Hero headline updated!");
+            alert(synced ? "Hero headline live sync ho gayi!" : "Saved locally; cloud sync check karein.");
+        }
+
+        async function addHeroBannerUrlFromAdmin() {
+            const input = document.getElementById('adminHeroUrlInput');
+            const url = input.value.trim();
+            if (!isSafeHttpUrl(url)) {
+                alert("Valid https:// image URL daalein.");
+                return;
+            }
+            heroConfig.slides.push(url);
+            await dbSet('hero', heroConfig);
+            const synced = await syncToCloud('hero', heroConfig);
+            input.value = '';
+            renderAdminHeroTab();
+            renderAllStoreElements();
+            alert("Hero banner slide added!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
         }
 
         function addHeroBannerFromAdmin(input) {
@@ -2428,7 +2524,7 @@
                 input.value = '';
                 renderAdminHeroTab();
                 renderAllStoreElements();
-                alert("Hero banner slide added!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
+                alert("Hero banner slide added!" + (synced ? " (Cloud synced)" : " (Saved locally; HTTPS URL use karein cloud sync ke liye)"));
             };
             reader.readAsDataURL(file);
         }
@@ -2447,17 +2543,25 @@
             document.getElementById('adminAdEnabled').value = String(adConfig.enabled);
             document.getElementById('adminAdLink').value = adConfig.link || '';
             tempAdImage = adConfig.image || '';
+            document.getElementById('adminAdImageUrl').value = isSafeHttpUrl(tempAdImage) ? tempAdImage : '';
             document.getElementById('adminAdPreview').innerHTML = tempAdImage
-                ? `<img src="${tempAdImage}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`
+                ? `<img src="${escapeHtml(tempAdImage)}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`
                 : '';
         }
 
         async function saveAnnouncementText() {
             announcementText = document.getElementById('adminAnnouncementInput').value.trim() || DEFAULT_ANNOUNCEMENT;
             await dbSet('announcement', announcementText);
-            await syncToCloud('announcement', announcementText);
+            const synced = await syncToCloud('announcement', announcementText);
             document.getElementById('announcementMarquee').innerText = announcementText;
-            alert("Top Announcement Bar updated!");
+            alert(synced ? "Top Announcement Bar live sync ho gayi!" : "Saved locally; cloud sync check karein.");
+        }
+
+        function handleAdUrlInput(url) {
+            const clean = String(url || '').trim();
+            if (!isSafeHttpUrl(clean)) return;
+            tempAdImage = clean;
+            document.getElementById('adminAdPreview').innerHTML = `<img src="${escapeHtml(clean)}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`;
         }
 
         function handleAdImageUpload(input) {
@@ -2466,7 +2570,7 @@
             const reader = new FileReader();
             reader.onload = e => {
                 tempAdImage = e.target.result;
-                document.getElementById('adminAdPreview').innerHTML = `<img src="${tempAdImage}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`;
+                document.getElementById('adminAdPreview').innerHTML = `<img src="${escapeHtml(tempAdImage)}" style="width:100%; max-height:110px; object-fit:cover; border-radius:6px; border:1px solid #F5C2D7;">`;
             };
             reader.readAsDataURL(file);
         }
@@ -2474,11 +2578,14 @@
         async function saveAdSettings() {
             adConfig.enabled = document.getElementById('adminAdEnabled').value === 'true';
             adConfig.link = document.getElementById('adminAdLink').value.trim();
-            if (tempAdImage) adConfig.image = tempAdImage;
+            const urlInput = document.getElementById('adminAdImageUrl').value.trim();
+            if (isSafeHttpUrl(urlInput)) adConfig.image = urlInput;
+            else if (tempAdImage) adConfig.image = tempAdImage;
+
             await dbSet('ad', adConfig);
             const synced = await syncToCloud('ad', adConfig);
             renderAllStoreElements();
-            alert("Advertisement settings saved!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
+            alert("Advertisement settings saved!" + (synced ? " (Cloud synced)" : " (Saved locally; HTTPS URL use karein cloud sync ke liye)"));
         }
 
         // REAL-TIME FIRESTORE SYNC CALLBACKS
@@ -2526,6 +2633,13 @@
                 const mq = document.getElementById("announcementMarquee");
                 if (mq) mq.innerText = announcementText;
                 if (isAdminLoggedIn) renderAdminAdsTab();
+            } else if (docName === "reviews" && Array.isArray(data)) {
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(data));
+                renderCustomerReviews();
+            } else if (docName === "socialLinks" && typeof data === "object") {
+                localStorage.setItem(SOCIAL_KEY, JSON.stringify({ ...DEFAULT_SOCIAL_LINKS, ...data }));
+                renderSocialShowcase();
+                if (isAdminLoggedIn) populateAdminSocialForm();
             }
         };
 
@@ -2584,7 +2698,10 @@
             return `${String(phone).replace(/\D/g, "")}@flacson.local`;
         }
 
-        const CLOUD_SYNC_DOCS = ["products", "categories", "homeVideos", "hero", "ad", "storeInfo", "announcement"];
+        const CLOUD_SYNC_DOCS = [
+            "products", "categories", "homeVideos", "hero",
+            "ad", "storeInfo", "announcement", "reviews", "socialLinks"
+        ];
         const unsubscribers = [];
 
         function isFirestoreSafePayload(val) {
@@ -2671,30 +2788,45 @@
                 }
 
                 CLOUD_SYNC_DOCS.forEach((docName) => {
-                    const unsub = onSnapshot(doc(db, "storeConfig", docName), async (snap) => {
-                        if (!snap.exists()) return;
-                        const data = snap.data().data;
-                        if (typeof window.applyCloudStoreUpdate === "function") {
-                            await window.applyCloudStoreUpdate(docName, data);
-                        }
-                    });
+                    const unsub = onSnapshot(
+                        doc(db, "storeConfig", docName),
+                        async (snap) => {
+                            if (!snap.exists()) return;
+                            const data = snap.data().data;
+                            if (typeof window.applyCloudStoreUpdate === "function") {
+                                await window.applyCloudStoreUpdate(docName, data);
+                            }
+                        },
+                        (err) => console.warn(`onSnapshot error (${docName}):`, err)
+                    );
                     unsubscribers.push(unsub);
                 });
 
-                const ordersUnsub = onSnapshot(collection(db, "orders"), async (snap) => {
-                    const cloudOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-                    if (typeof window.applyCloudOrdersUpdate === "function") {
-                        await window.applyCloudOrdersUpdate(cloudOrders);
-                    }
-                });
+                const ordersUnsub = onSnapshot(
+                    collection(db, "orders"),
+                    async (snap) => {
+                        const cloudOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+                        if (typeof window.applyCloudOrdersUpdate === "function") {
+                            await window.applyCloudOrdersUpdate(cloudOrders);
+                        }
+                    },
+                    (err) => console.warn("onSnapshot error (orders):", err)
+                );
                 unsubscribers.push(ordersUnsub);
             }
         };
 
         onAuthStateChanged(auth, (user) => {
-            if (user && user.email && !user.email.endsWith("@flacson.local")) {
-                window.currentUserEmail = user.email;
-                if (!window.currentUserPhone) window.currentUserPhone = "google_user";
+            if (user && user.email) {
+                if (user.email.endsWith("@flacson.local")) {
+                    const phone = user.email.replace("@flacson.local", "");
+                    if (/^\d{10}$/.test(phone)) {
+                        window.currentUserPhone = phone;
+                    }
+                } else {
+                    window.currentUserEmail = user.email;
+                    if (!window.currentUserPhone) window.currentUserPhone = "google_user";
+                }
                 if (typeof window.updateHeaderAuthButtons === "function") {
                     window.updateHeaderAuthButtons();
                 }
