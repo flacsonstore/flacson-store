@@ -1150,6 +1150,15 @@
             }
         }
 
+        async function syncToCloud(docName, payload) {
+            if (!window.flacsonFirebase || typeof window.flacsonFirebase.saveStoreDoc !== 'function') return false;
+            try {
+                return await window.flacsonFirebase.saveStoreDoc(docName, payload);
+            } catch {
+                return false;
+            }
+        }
+
         async function initAppData() {
             productsDatabase = (await dbGet('products')) || [...DEFAULT_PRODUCTS];
             categoriesList = (await dbGet('categories')) || [...DEFAULT_CATEGORIES];
@@ -1162,11 +1171,23 @@
 
             if (window.flacsonFirebase) {
                 try {
-                    const cloudStoreInfo = await window.flacsonFirebase.loadStoreDoc('storeInfo');
+                    const [cloudProducts, cloudCategories, cloudVideos, cloudHero, cloudAd, cloudStoreInfo, cloudAnnouncement, cloudOrders] = await Promise.all([
+                        window.flacsonFirebase.loadStoreDoc('products'),
+                        window.flacsonFirebase.loadStoreDoc('categories'),
+                        window.flacsonFirebase.loadStoreDoc('homeVideos'),
+                        window.flacsonFirebase.loadStoreDoc('hero'),
+                        window.flacsonFirebase.loadStoreDoc('ad'),
+                        window.flacsonFirebase.loadStoreDoc('storeInfo'),
+                        window.flacsonFirebase.loadStoreDoc('announcement'),
+                        window.flacsonFirebase.listOrdersFromCloud()
+                    ]);
+                    if (Array.isArray(cloudProducts) && cloudProducts.length) productsDatabase = cloudProducts;
+                    if (Array.isArray(cloudCategories) && cloudCategories.length) categoriesList = cloudCategories;
+                    if (Array.isArray(cloudVideos) && cloudVideos.length) homeVideosList = cloudVideos;
+                    if (cloudHero && Array.isArray(cloudHero.slides)) heroConfig = { ...DEFAULT_HERO, ...cloudHero };
+                    if (cloudAd) adConfig = { ...DEFAULT_AD, ...cloudAd };
                     if (cloudStoreInfo) storeInfo = { ...DEFAULT_STORE_INFO, ...cloudStoreInfo };
-                    const cloudAnnouncement = await window.flacsonFirebase.loadStoreDoc('announcement');
                     if (cloudAnnouncement) announcementText = cloudAnnouncement;
-                    const cloudOrders = await window.flacsonFirebase.listOrdersFromCloud();
                     if (Array.isArray(cloudOrders) && cloudOrders.length) ordersDatabase = cloudOrders;
                 } catch {}
             }
@@ -1554,10 +1575,10 @@
         function renderAllStoreElements() {
             document.getElementById('announcementMarquee').innerText = announcementText;
 
-            document.getElementById('heroHeadlineDisplay').innerHTML = heroConfig.headline.replace(/\n/g, '<br>');
+            document.getElementById('heroHeadlineDisplay').innerHTML = (heroConfig.headline || DEFAULT_HERO.headline).replace(/\n/g, '<br>');
             const sliderBox = document.getElementById('heroSliderContainer');
             sliderBox.innerHTML = '';
-            heroConfig.slides.forEach((src, i) => {
+            (heroConfig.slides || DEFAULT_HERO.slides).forEach((src, i) => {
                 sliderBox.innerHTML += `<img src="${src}" class="slide ${i === 0 ? 'active' : ''}">`;
             });
             startHeroSlider();
@@ -1577,7 +1598,7 @@
             if (adConfig.enabled) {
                 adWrap.style.display = 'block';
                 document.getElementById('ad-link').href = adConfig.link || '#';
-                document.getElementById('ad-image').src = adConfig.image;
+                document.getElementById('ad-image').src = adConfig.image || DEFAULT_AD.image;
             } else {
                 adWrap.style.display = 'none';
             }
@@ -2005,9 +2026,8 @@
                 policy: document.getElementById('adminPolicyText').value.trim() || DEFAULT_STORE_INFO.policy
             };
             await dbSet('storeInfo', storeInfo);
-            if (window.flacsonFirebase) {
-                try { await window.flacsonFirebase.saveStoreDoc('storeInfo', storeInfo); } catch {}
-            }
+            await syncToCloud('storeInfo', storeInfo);
+            renderAllStoreElements();
             alert("About Us, Contact & Return Policy updated!");
         }
 
@@ -2098,9 +2118,14 @@
             } else productsDatabase.unshift(productObj);
 
             if (await dbSet('products', productsDatabase)) {
+                const synced = await syncToCloud('products', productsDatabase);
                 resetProductForm();
                 renderAdminProductsList();
-                alert(editId ? "Product updated!" : "New product published!");
+                currentDisplayData = activeCategoryFilter === 'All'
+                    ? [...productsDatabase]
+                    : productsDatabase.filter(p => p.category === activeCategoryFilter);
+                applySort();
+                alert((editId ? "Product updated!" : "New product published!") + (synced ? " (Cloud synced)" : " (Saved locally; large photo/video needs URL for cloud sync)"));
             }
         }
 
@@ -2147,7 +2172,12 @@
             if (!confirm("Is product ko delete karna chahte hain?")) return;
             productsDatabase = productsDatabase.filter(p => p.id !== id);
             await dbSet('products', productsDatabase);
+            await syncToCloud('products', productsDatabase);
             renderAdminProductsList();
+            currentDisplayData = activeCategoryFilter === 'All'
+                ? [...productsDatabase]
+                : productsDatabase.filter(p => p.category === activeCategoryFilter);
+            applySort();
         }
 
         function renderAdminProductsList() {
@@ -2242,16 +2272,30 @@
         }
 
         async function updateOrderTracking(idx) {
-            ordersDatabase[idx].status = document.getElementById(`ordStat_${idx}`).value;
-            ordersDatabase[idx].trackingLink = document.getElementById(`ordLink_${idx}`).value.trim();
+            const ord = ordersDatabase[idx];
+            if (!ord) return;
+            ord.status = document.getElementById(`ordStat_${idx}`).value;
+            ord.trackingLink = document.getElementById(`ordLink_${idx}`).value.trim();
             await dbSet('orders', ordersDatabase);
+            if (window.flacsonFirebase && ord.docId && typeof window.flacsonFirebase.updateOrderInCloud === 'function') {
+                try {
+                    await window.flacsonFirebase.updateOrderInCloud(ord.docId, {
+                        status: ord.status,
+                        trackingLink: ord.trackingLink
+                    });
+                } catch {}
+            }
             alert("Order status & tracking link updated!");
         }
 
         async function deleteOrderAdmin(idx) {
             if (!confirm("Is order ko delete karein?")) return;
+            const target = ordersDatabase[idx];
             ordersDatabase.splice(idx, 1);
             await dbSet('orders', ordersDatabase);
+            if (window.flacsonFirebase && target && target.docId && typeof window.flacsonFirebase.deleteOrderFromCloud === 'function') {
+                try { await window.flacsonFirebase.deleteOrderFromCloud(target.docId); } catch {}
+            }
             renderAdminOrdersList();
         }
 
@@ -2278,12 +2322,14 @@
             if (homeVideosList.every(v => !v.src)) homeVideosList = [];
             homeVideosList.unshift({ id: Date.now(), title, tag, src: tempHomeVideoSrc });
             if (await dbSet('homeVideos', homeVideosList)) {
+                const synced = await syncToCloud('homeVideos', homeVideosList);
                 document.getElementById('adminHomeVidTitle').value = '';
                 document.getElementById('adminHomeVidTag').value = '';
                 document.getElementById('uploadHomeVideo').value = '';
                 tempHomeVideoSrc = "";
                 renderAdminHomeVideosList();
-                alert("Home page video added!");
+                renderHomeVideos();
+                alert("Home page video added!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
             }
         }
 
@@ -2310,7 +2356,9 @@
             if (!confirm("Is video ko hatayein?")) return;
             homeVideosList.splice(idx, 1);
             await dbSet('homeVideos', homeVideosList);
+            await syncToCloud('homeVideos', homeVideosList);
             renderAdminHomeVideosList();
+            renderHomeVideos();
         }
 
         function renderAdminCategoriesList() {
@@ -2327,24 +2375,28 @@
             if (!val || categoriesList.includes(val)) return;
             categoriesList.push(val);
             await dbSet('categories', categoriesList);
+            await syncToCloud('categories', categoriesList);
             input.value = '';
             renderAdminCategoriesList();
             populateAdminCategorySelect();
+            renderAllStoreElements();
         }
 
         async function deleteCategoryFromAdmin(idx) {
             if (!confirm("Is category ko delete karein?")) return;
             categoriesList.splice(idx, 1);
             await dbSet('categories', categoriesList);
+            await syncToCloud('categories', categoriesList);
             renderAdminCategoriesList();
             populateAdminCategorySelect();
+            renderAllStoreElements();
         }
 
         function renderAdminHeroTab() {
             document.getElementById('adminHeroHeadline').value = heroConfig.headline;
             const box = document.getElementById('adminHeroList');
             box.innerHTML = '';
-            heroConfig.slides.forEach((src, idx) => {
+            (heroConfig.slides || []).forEach((src, idx) => {
                 box.innerHTML += `
                     <div class="admin-list-item">
                         <div class="admin-item-left">
@@ -2360,6 +2412,8 @@
         async function saveHeroHeadline() {
             heroConfig.headline = document.getElementById('adminHeroHeadline').value;
             await dbSet('hero', heroConfig);
+            await syncToCloud('hero', heroConfig);
+            renderAllStoreElements();
             alert("Hero headline updated!");
         }
 
@@ -2370,9 +2424,11 @@
             reader.onload = async e => {
                 heroConfig.slides.push(e.target.result);
                 await dbSet('hero', heroConfig);
+                const synced = await syncToCloud('hero', heroConfig);
                 input.value = '';
                 renderAdminHeroTab();
-                alert("Hero banner slide added!");
+                renderAllStoreElements();
+                alert("Hero banner slide added!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
             };
             reader.readAsDataURL(file);
         }
@@ -2381,7 +2437,9 @@
             if (heroConfig.slides.length <= 1) { alert("Kam se kam 1 banner slide rakhna zaroori hai."); return; }
             heroConfig.slides.splice(idx, 1);
             await dbSet('hero', heroConfig);
+            await syncToCloud('hero', heroConfig);
             renderAdminHeroTab();
+            renderAllStoreElements();
         }
 
         function renderAdminAdsTab() {
@@ -2397,9 +2455,8 @@
         async function saveAnnouncementText() {
             announcementText = document.getElementById('adminAnnouncementInput').value.trim() || DEFAULT_ANNOUNCEMENT;
             await dbSet('announcement', announcementText);
-            if (window.flacsonFirebase) {
-                try { await window.flacsonFirebase.saveStoreDoc('announcement', announcementText); } catch {}
-            }
+            await syncToCloud('announcement', announcementText);
+            document.getElementById('announcementMarquee').innerText = announcementText;
             alert("Top Announcement Bar updated!");
         }
 
@@ -2419,8 +2476,67 @@
             adConfig.link = document.getElementById('adminAdLink').value.trim();
             if (tempAdImage) adConfig.image = tempAdImage;
             await dbSet('ad', adConfig);
-            alert("Advertisement settings saved!");
+            const synced = await syncToCloud('ad', adConfig);
+            renderAllStoreElements();
+            alert("Advertisement settings saved!" + (synced ? " (Cloud synced)" : " (Saved locally)"));
         }
+
+        // REAL-TIME FIRESTORE SYNC CALLBACKS
+        window.applyCloudStoreUpdate = async function(docName, data) {
+            if (data === undefined || data === null) return;
+            if (docName === "products" && Array.isArray(data)) {
+                productsDatabase = data;
+                currentDisplayData = activeCategoryFilter === "All"
+                    ? [...productsDatabase]
+                    : productsDatabase.filter(p => p.category === activeCategoryFilter);
+                await dbSet("products", productsDatabase);
+                applySort();
+                if (isAdminLoggedIn) renderAdminProductsList();
+            } else if (docName === "categories" && Array.isArray(data)) {
+                categoriesList = data;
+                await dbSet("categories", categoriesList);
+                renderAllStoreElements();
+                if (isAdminLoggedIn) {
+                    populateAdminCategorySelect();
+                    renderAdminCategoriesList();
+                }
+            } else if (docName === "homeVideos" && Array.isArray(data)) {
+                homeVideosList = data;
+                await dbSet("homeVideos", homeVideosList);
+                renderHomeVideos();
+                if (isAdminLoggedIn) renderAdminHomeVideosList();
+            } else if (docName === "hero" && Array.isArray(data.slides)) {
+                heroConfig = { ...DEFAULT_HERO, ...data };
+                await dbSet("hero", heroConfig);
+                renderAllStoreElements();
+                if (isAdminLoggedIn) renderAdminHeroTab();
+            } else if (docName === "ad") {
+                adConfig = { ...DEFAULT_AD, ...data };
+                await dbSet("ad", adConfig);
+                renderAllStoreElements();
+                if (isAdminLoggedIn) renderAdminAdsTab();
+            } else if (docName === "storeInfo") {
+                storeInfo = { ...DEFAULT_STORE_INFO, ...data };
+                await dbSet("storeInfo", storeInfo);
+                renderAllStoreElements();
+                if (isAdminLoggedIn) renderAdminStoreInfoTab();
+            } else if (docName === "announcement") {
+                announcementText = String(data);
+                await dbSet("announcement", announcementText);
+                const mq = document.getElementById("announcementMarquee");
+                if (mq) mq.innerText = announcementText;
+                if (isAdminLoggedIn) renderAdminAdsTab();
+            }
+        };
+
+        window.applyCloudOrdersUpdate = async function(cloudOrders) {
+            if (!Array.isArray(cloudOrders)) return;
+            ordersDatabase = cloudOrders;
+            await dbSet("orders", ordersDatabase);
+            if (isAdminLoggedIn) renderAdminOrdersList();
+            const modal = document.getElementById("ordersModal");
+            if (modal && modal.style.display === "block") renderCustomerOrders();
+        };
 
         window.onload = initAppData;
     </script>
@@ -2441,9 +2557,12 @@
             doc,
             getDoc,
             setDoc,
+            updateDoc,
+            deleteDoc,
             collection,
             getDocs,
             addDoc,
+            onSnapshot,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -2463,6 +2582,18 @@
 
         function phoneToAuthEmail(phone) {
             return `${String(phone).replace(/\D/g, "")}@flacson.local`;
+        }
+
+        const CLOUD_SYNC_DOCS = ["products", "categories", "homeVideos", "hero", "ad", "storeInfo", "announcement"];
+        const unsubscribers = [];
+
+        function isFirestoreSafePayload(val) {
+            try {
+                const raw = JSON.stringify(val ?? "");
+                return raw.length < 750000 && !raw.includes("data:video/") && !raw.includes("data:image/");
+            } catch {
+                return false;
+            }
         }
 
         window.flacsonFirebase = {
@@ -2493,10 +2624,12 @@
             },
 
             async saveStoreDoc(docName, payload) {
+                if (!isFirestoreSafePayload(payload)) return false;
                 await setDoc(doc(db, "storeConfig", docName), {
                     data: payload,
                     updatedAt: serverTimestamp()
                 }, { merge: true });
+                return true;
             },
 
             async loadStoreDoc(docName) {
@@ -2509,12 +2642,52 @@
                     ...orderObj,
                     createdAt: serverTimestamp()
                 });
+                orderObj.docId = ref.id;
                 return ref.id;
+            },
+
+            async updateOrderInCloud(docId, patch) {
+                if (!docId) return;
+                await updateDoc(doc(db, "orders", docId), {
+                    ...patch,
+                    updatedAt: serverTimestamp()
+                });
+            },
+
+            async deleteOrderFromCloud(docId) {
+                if (!docId) return;
+                await deleteDoc(doc(db, "orders", docId));
             },
 
             async listOrdersFromCloud() {
                 const snap = await getDocs(collection(db, "orders"));
                 return snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+            },
+
+            startLiveSync() {
+                while (unsubscribers.length) {
+                    const fn = unsubscribers.pop();
+                    try { fn(); } catch {}
+                }
+
+                CLOUD_SYNC_DOCS.forEach((docName) => {
+                    const unsub = onSnapshot(doc(db, "storeConfig", docName), async (snap) => {
+                        if (!snap.exists()) return;
+                        const data = snap.data().data;
+                        if (typeof window.applyCloudStoreUpdate === "function") {
+                            await window.applyCloudStoreUpdate(docName, data);
+                        }
+                    });
+                    unsubscribers.push(unsub);
+                });
+
+                const ordersUnsub = onSnapshot(collection(db, "orders"), async (snap) => {
+                    const cloudOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+                    if (typeof window.applyCloudOrdersUpdate === "function") {
+                        await window.applyCloudOrdersUpdate(cloudOrders);
+                    }
+                });
+                unsubscribers.push(ordersUnsub);
             }
         };
 
@@ -2527,6 +2700,8 @@
                 }
             }
         });
+
+        window.flacsonFirebase.startLiveSync();
     </script>
 </body>
 </html>
